@@ -117,14 +117,19 @@ jobs:
           printf '%s\n' "$AGENTIC_BASE_READ_KEY" > "$RUNNER_TEMP/agentic-base-read-key"
           printf '%s\n' 'github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl' > "$RUNNER_TEMP/agentic-base-known-hosts"
           chmod 600 "$RUNNER_TEMP/agentic-base-read-key" "$RUNNER_TEMP/agentic-base-known-hosts"
-      - name: Install only Graph dashboard workspace dependencies
+      - name: Install locked Graph dashboard and root dependencies
         working-directory: agentic-graph
         env:
           GIT_TERMINAL_PROMPT: '0'
+          GIT_CONFIG_COUNT: '2'
+          GIT_CONFIG_KEY_0: url.https://github.com/.insteadOf
+          GIT_CONFIG_VALUE_0: ssh://git@github.com/
+          GIT_CONFIG_KEY_1: url.ssh://git@github.com/huijoohwee/agentic-base.git.insteadOf
+          GIT_CONFIG_VALUE_1: ssh://git@github.com/huijoohwee/agentic-base.git
         run: |
           set -euo pipefail
           trap 'rm -f "$RUNNER_TEMP/agentic-base-read-key" "$RUNNER_TEMP/agentic-base-known-hosts"' EXIT
-          GIT_SSH_COMMAND="ssh -i $RUNNER_TEMP/agentic-base-read-key -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$RUNNER_TEMP/agentic-base-known-hosts" npm ci --workspace=@agentic-graph/canvas --workspace=grph-shared --workspace=gympgrph --workspace=@agentic-graph/mcp --include-workspace-root=false --ignore-scripts --no-audit --no-fund
+          GIT_SSH_COMMAND="ssh -i $RUNNER_TEMP/agentic-base-read-key -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$RUNNER_TEMP/agentic-base-known-hosts" npm ci --workspace=@agentic-graph/canvas --workspace=grph-shared --workspace=gympgrph --workspace=@agentic-graph/mcp --include-workspace-root=true --ignore-scripts --no-audit --no-fund
       - name: Prepare Graph linked packages
         working-directory: agentic-graph
         run: npm run prepare:linked-packages --workspace=@agentic-graph/canvas
@@ -138,6 +143,13 @@ jobs:
           AGENTIC_WORKSPACE_ROOT: ${{ github.workspace }}
           AGENTIC_GRAPH_ROOT: ${{ github.workspace }}/agentic-graph
         run: npm run web:build
+      - name: Install Chromium for the Observability surface gate
+        run: npx playwright install --with-deps chromium
+      - name: Require pointer and overlay checks on Canvas OS Observability
+        env:
+          AGENTIC_WORKSPACE_ROOT: ${{ github.workspace }}
+          AGENTIC_GRAPH_ROOT: ${{ github.workspace }}/agentic-graph
+        run: node scripts/check-observability-annotation.mjs
       - name: Build the exact native Graph dashboard
         working-directory: agentic-graph
         env:

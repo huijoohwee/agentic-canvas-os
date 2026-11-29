@@ -115,10 +115,12 @@
   },
   "devDependencies": {
     "agentic-commerce-os": "https://codeload.github.com/huijoohwee/agentic-commerce-os/tar.gz/a632166eb8e4258f55301b5089aa78da663e0d21",
+    "agentic-design-system": "https://codeload.github.com/huijoohwee/agentic-design-system/tar.gz/d8e5fcb9f71f4731476216f176dfdd13f76ed3ef",
     "agentic-gateway": "https://codeload.github.com/huijoohwee/agentic-gateway/tar.gz/cdb000925729a729732206a32de36e6bc7db011c",
     "agentic-os": "https://codeload.github.com/huijoohwee/agentic-os/tar.gz/26c04f3c9b093df22781442fc09abab3a8dd9373",
     "ajv": "8.20.0",
     "fast-check": "3.23.2",
+    "playwright": "1.62.1",
     "wrangler": "4.149.0"
   },
   "overrides": {

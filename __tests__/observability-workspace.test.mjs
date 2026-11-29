@@ -41,7 +41,9 @@ test('explicit Graph source uses only the native config and loopback strict port
   assert.equal(workspace.env.VITE_OBSERVABILITY_WORKSPACE_MANIFEST, path.join(root, 'config/observability-workspace.json'));
   const plan = observabilityDevPlan(workspace, ['--port', '5199']);
   assert.equal(plan.url, 'http://127.0.0.1:5199/observability/index.html');
-  assert.deepEqual(plan.args, ['run', 'dev', '--', '--config', 'vite.observability.config.ts', '--host', '127.0.0.1', '--port', '5199', '--strictPort']);
+  assert.equal(plan.cwd, path.join(graph, 'canvas'));
+  assert.equal(plan.command, process.execPath);
+  assert.deepEqual(plan.args, [path.join(root, 'scripts/observability-dev-server.mjs'), 'vite.observability.config.ts', '127.0.0.1', '5199']);
   for (const args of [['--host=0.0.0.0'], ['--port=1'], ['--config=foreign.ts']]) assert.throws(() => observabilityDevPlan(workspace, args));
 });
 

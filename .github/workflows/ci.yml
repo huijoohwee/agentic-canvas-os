@@ -172,8 +172,24 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           ref: ${{ github.sha }}
-          fetch-depth: ${{ github.event_name == 'pull_request' && 2 || 0 }}
+          fetch-depth: 2
           persist-credentials: false
+      - name: Resolve the exact docs validation baseline
+        if: github.event_name == 'push' || github.event_name == 'merge_group'
+        timeout-minutes: 2
+        env:
+          VALIDATION_BASE: ${{ github.event_name == 'push' && github.event.before || github.event.merge_group.base_sha }}
+          CHECKOUT_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          [[ "$VALIDATION_BASE" =~ ^[a-f0-9]{40}$ && ! "$VALIDATION_BASE" =~ ^0+$ ]]
+          if ! git merge-base --is-ancestor "$VALIDATION_BASE" "$GITHUB_SHA" 2>/dev/null; then
+            checkout_auth=$(printf 'x-access-token:%s' "$CHECKOUT_TOKEN" | base64 | tr -d '\n')
+            GIT_AUTH_HEADER="AUTHORIZATION: basic $checkout_auth" \
+              git --config-env=http.https://github.com/.extraheader=GIT_AUTH_HEADER \
+              fetch --depth=64 --no-tags --no-recurse-submodules origin "$GITHUB_SHA"
+          fi
+          git merge-base --is-ancestor "$VALIDATION_BASE" "$GITHUB_SHA"
       - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7
         with:
           node-version: 22

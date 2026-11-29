@@ -48,9 +48,17 @@ test("CI partitions preserve every broad validation group", () => {
 
 
 test("depth-two PR and single-commit push checkouts contain their exact changed-tree boundaries", (t) => {
-  assert.equal(workflow.match(/fetch-depth: \$\{\{ github.event_name == 'pull_request' && 2 \|\| 0 \}\}/gu)?.length, 4);
+  assert.equal(workflow.match(/fetch-depth: \$\{\{ github.event_name == 'pull_request' && 2 \|\| 0 \}\}/gu)?.length, 3);
   const collaboration = workflow.split("  collaboration-integration:\n", 2)[1]?.split("  budgets:\n", 1)[0];
   assert.match(collaboration, /^\s+fetch-depth: 2$/mu);
+  const docs = workflow.split("  docs-contract:\n", 2)[1].split("  collaboration-integration:\n", 1)[0];
+  assert.match(docs, /^\s+fetch-depth: 2$/mu);
+  const baselineStep = docs.split("      - name: Resolve the exact docs validation baseline\n", 2)[1].split("      - uses:", 1)[0];
+  const baselineScript = baselineStep.split("        run: |\n", 2)[1];
+  const resolveBaseline = (cwd, head, base) => execFileSync("bash", ["-e", "-o", "pipefail"], {
+    cwd, input: baselineScript, env: { ...process.env, GITHUB_SHA: head, VALIDATION_BASE: base, CHECKOUT_TOKEN: "fixture" },
+    stdio: ["pipe", "pipe", "pipe"],
+  });
   const directory = mkdtempSync(path.join(tmpdir(), "canvas-validation-history-"));
   t.after(() => rmSync(directory, { recursive: true, force: true }));
   const source = path.join(directory, "source"), checkout = path.join(directory, "checkout");
@@ -82,4 +90,10 @@ test("depth-two PR and single-commit push checkouts contain their exact changed-
   const pushed = consumerSnapshotReader({ root: pushCheckout, base: beforePush, committed: true })();
   assert.equal(pushed.identity.baseRevision, beforePush);
   assert.deepEqual(pushed.changed, ["base.txt"]);
+  const pushHead = git(pushCheckout, "rev-parse", "HEAD");
+  resolveBaseline(pushCheckout, pushHead, beforePush);
+  assert.throws(() => git(pushCheckout, "cat-file", "-e", base));
+  resolveBaseline(pushCheckout, pushHead, base);
+  assert.equal(consumerSnapshotReader({ root: pushCheckout, base, committed: true })().identity.baseRevision, base);
+  assert.throws(() => resolveBaseline(pushCheckout, pushHead, "0".repeat(40)));
 });

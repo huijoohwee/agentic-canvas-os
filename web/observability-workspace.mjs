@@ -73,8 +73,9 @@ export function observabilityDevPlan(workspace, args = []) {
   }
   if (!['127.0.0.1', 'localhost', '::1'].includes(host) || !Number.isInteger(port) || port < 1024 || port > 65535)
     fail('expected a loopback host and port 1024..65535');
-  return { command: 'npm', args: ['run', 'dev', '--', '--config', GRAPH_CONFIG, '--host', host, '--port', String(port), '--strictPort'],
-    cwd: workspace.graphRoot, env: workspace.env,
+  return { command: process.execPath,
+    args: [path.join(workspace.root, 'scripts/observability-dev-server.mjs'), GRAPH_CONFIG, host, String(port)],
+    cwd: path.join(workspace.graphRoot, 'canvas'), env: workspace.env,
     url: `http://${host === '::1' ? '[::1]' : host}:${port}/${GRAPH_ENTRY}` };
 }
 

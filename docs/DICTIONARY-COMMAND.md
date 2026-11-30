@@ -29,7 +29,7 @@ source_docs:
   - "MCP-GATEWAY.md"
   - "VALIDATION-RUNBOOK.md"
   - "$GITHUB_ROOT/agentic-canvas-os/AGENTS.md"
-  - "$GITHUB_ROOT/agentic-canvas-os/node_modules/agentic-os/docs/adlc-guidelines.md"
+  - "$GITHUB_ROOT/agentic-canvas-os/node_modules/agentic-os/docs/adlc-runtime-rules.md"
   - "$GITHUB_ROOT/huijoohwee.github.io/docs/documents/git-guidelines.md"
 publish_policy: "Dev-only until explicit operator approval"
 runtime_scope: "shared invocation metadata; execution remains consumer-owned"

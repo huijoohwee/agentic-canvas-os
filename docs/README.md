@@ -38,7 +38,7 @@ Recommended reading order:
 
 0. [`../AGENTS.md`](../AGENTS.md), which continuously binds the pinned global runtime prompt and ADLC owners.
 1. `node_modules/agentic-os/guides/SYSTEM-PROMPT-RUNTIME.md` as the always-on global harness header.
-2. `node_modules/agentic-os/docs/adlc-guidelines.md` and `node_modules/agentic-os/docs/START-WORKFLOW.md` for lifecycle governance and session start.
+2. `node_modules/agentic-os/docs/adlc-runtime-rules.md` and `node_modules/agentic-os/docs/START-WORKFLOW.md` for lifecycle governance and session start.
 3. [`PROJECT-RULES.md`](./PROJECT-RULES.md) for ACOS-only product, deploy, rollback, and authorization policy.
 4. [`VALIDATION-RUNBOOK.md`](./VALIDATION-RUNBOOK.md) for focused product checks.
 5. [`RUNTIME-READINESS.md`](./RUNTIME-READINESS.md) for the current spec-complete to runtime-ready state.

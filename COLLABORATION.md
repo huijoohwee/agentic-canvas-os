@@ -3,7 +3,7 @@
 This repository delegates Git lifecycle, protected integration, canonical
 reconciliation, and eligible cleanup to the exact pinned `agentic-os` package.
 The installed `node_modules/agentic-os/docs/START-WORKFLOW.md`,
-`node_modules/agentic-os/docs/adlc-guidelines.md`, and
+`node_modules/agentic-os/docs/adlc-runtime-rules.md`, and
 `node_modules/agentic-os/docs/RELEASE-WORKFLOW.md` are the lifecycle SSOT. This
 file adds only ACOS product validation and deployment boundaries.
 

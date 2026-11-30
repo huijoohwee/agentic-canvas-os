@@ -23,7 +23,7 @@ test("CI runs installed ADLC evals and local consumer checks without a legacy br
   assert.doesNotMatch(workflow, /^  conformance:/mu);
   assert.doesNotMatch(workflow, /agentic-sdlc-policy-runtime/u);
   assert.doesNotMatch(workflow, /^  cloud-collaboration:/mu);
-  assert.match(instructions, /node_modules\/agentic-os\/docs\/adlc-guidelines\.md/u);
+  assert.match(instructions, /node_modules\/agentic-os\/docs\/adlc-runtime-rules\.md/u);
   assert.doesNotMatch(instructions, /agentic-sdlc-policy-runtime|no-gap bridge|old policy-runtime context/u);
   assert.equal(Object.hasOwn(packageDocument.scripts, "evals"), false);
   assert.doesNotMatch(workflow, /^\s*-\s+run:\s+npm run evals\s*$/mu);

@@ -33,7 +33,7 @@ These instructions apply under `docs/`. They contain only durable behavior that 
 - Run the pinned `node_modules/agentic-os/docs/START-WORKFLOW.md` before repository mutation or runtime-readiness work.
 - Load only the owner documents needed for the task; do not read the whole documentation tree by default.
 - Use `node_modules/agentic-os/docs/RELEASE-WORKFLOW.md` only when integration or release is explicitly in scope.
-- Treat `node_modules/agentic-os/docs/adlc-guidelines.md` as the lifecycle and governance SSOT; ACOS retains only product, deploy, rollback, and authorization policy.
+- Treat `node_modules/agentic-os/docs/adlc-runtime-rules.md` as the lifecycle and governance SSOT; ACOS retains only product, deploy, rollback, and authorization policy.
 
 ## Durable Rules
 
@@ -62,7 +62,7 @@ These instructions apply under `docs/`. They contain only durable behavior that 
 | Session ownership and reference release mechanics | pinned `agentic-os/docs/START-WORKFLOW.md` and `agentic-os/docs/RELEASE-WORKFLOW.md` |
 | Dependency-ordered cross-repository integration | `INTEGRATION-ORDER.md` |
 | Upstream dependency admission and bounded continuation | `UPSTREAM-DEPENDENCY-ADMISSION.md` |
-| Provider-neutral lifecycle, proof, and exact cleanup | pinned `agentic-os/docs/adlc-guidelines.md` and the committed `.agentic-os.json` profile |
+| Provider-neutral lifecycle, proof, and exact cleanup | pinned `agentic-os/docs/adlc-runtime-rules.md` and the committed `.agentic-os.json` profile |
 | Planning lifecycle | `huijoohwee/.workspace/.todo/docs/TODO.md` and one immutable Context record per task |
 | Proof and validation | `RUNTIME-PROOF.md` and `VALIDATION-RUNBOOK.md` |
 

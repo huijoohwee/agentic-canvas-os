@@ -122,7 +122,7 @@ proves neither private task mutation nor a deployed Kanban adapter.
 Lifecycle integration and retirement evidence is owned by the pinned ADLC
 harness. It computes ancestry, source-head, patch, or squash identity and keeps
 retirement separate from proof; see the pinned
-`node_modules/agentic-os/docs/adlc-guidelines.md`. Exact operator and live
+`node_modules/agentic-os/docs/adlc-runtime-rules.md`. Exact operator and live
 provider evidence remain run-specific.
 
 This ledger proves the local Agentic Canvas OS docs control surface, one

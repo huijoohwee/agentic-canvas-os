@@ -51,7 +51,7 @@ This repository consumes one pinned global ADLC harness. Read [AGENTS.md](./AGEN
 first and continuously comply with the installed owners:
 
 - `node_modules/agentic-os/templates/SYSTEM-PROMPT-RUNTIME.md`
-- `node_modules/agentic-os/docs/adlc-guidelines.md`
+- `node_modules/agentic-os/docs/adlc-runtime-rules.md`
 - `node_modules/agentic-os/docs/START-WORKFLOW.md`
 - `node_modules/agentic-os/docs/RELEASE-WORKFLOW.md`
 

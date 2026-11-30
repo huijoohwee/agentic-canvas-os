@@ -47,7 +47,7 @@ test("ACOS pins one reviewed ADLC package and delegates lifecycle commands direc
 
 test("global ADLC guidance and runtime prompt remain the installed SSOT", () => {
   const instructions = read("AGENTS.md");
-  const guideline = readFileSync(path.join(UPSTREAM, "docs", "adlc-guidelines.md"), "utf8");
+  const guideline = readFileSync(path.join(UPSTREAM, "docs", "adlc-runtime-rules.md"), "utf8");
   const guide = readFileSync(path.join(UPSTREAM, "guides", "AUTONOMOUS-GOAL-PURSUIT.md"), "utf8");
   const promptBytes = readFileSync(path.join(UPSTREAM, "guides", "SYSTEM-PROMPT-RUNTIME.md"));
   assert.equal(promptBytes.subarray(0, 3).equals(Buffer.from([0xef, 0xbb, 0xbf])), false);
@@ -55,7 +55,7 @@ test("global ADLC guidance and runtime prompt remain the installed SSOT", () => 
   assert.equal(promptBytes.at(-1), 0x0a);
   const prompt = new TextDecoder("utf-8", { fatal: true }).decode(promptBytes);
   assert.match(guideline, /^schema: agentic-os\/adlc-guidelines\/v1$/mu);
-  assert.match(guideline, /^version: 1\.4\.6$/mu);
+  assert.match(guideline, /^version: 1\.4\.7$/mu);
   assert.match(guideline, /^supersedes: agentic-sdlc$/mu);
   assert.match(guideline, /^runtime_contract: enforced$/mu);
   assert.match(guideline, /^runtime_evaluator: npm run evals$/mu);
@@ -79,7 +79,7 @@ test("global ADLC guidance and runtime prompt remain the installed SSOT", () => 
   assert.match(guide, /shared-state repair gets one attempt/u);
   for (const owner of [
     "node_modules/agentic-os/guides/SYSTEM-PROMPT-RUNTIME.md",
-    "node_modules/agentic-os/docs/adlc-guidelines.md",
+    "node_modules/agentic-os/docs/adlc-runtime-rules.md",
     "node_modules/agentic-os/docs/START-WORKFLOW.md",
     "node_modules/agentic-os/docs/RELEASE-WORKFLOW.md",
   ]) assert.match(instructions, new RegExp(owner.replaceAll(".", "\\.")));

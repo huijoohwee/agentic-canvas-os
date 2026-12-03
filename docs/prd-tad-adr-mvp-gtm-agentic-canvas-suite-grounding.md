@@ -32,6 +32,18 @@ source_revision: "f44e8d2d42b857bc5bc1658a50fcc5a7ce81b877"
 | Commerce OS | `29672c3145d191def6189cee45327edaea0d6b77`; Canvas Worker pin `a632166eb8e4258f55301b5089aa78da663e0d21`. |
 | Authoring guidelines | `82835ac37d524643faa6b9703cb077ea9474ab15`, version 3.4.0. |
 
+### Earlier source review - 2026-10-08
+
+The source review for `PRD-TAD-ADR-AGENTIC-CANVAS-SUITE-001@0.1.0` inspected these historical revisions. The paths record what informed that proposal.
+
+| Repository and revision | Inspected source and interpretation |
+|---|---|
+| Agentic OS `226c9485aec255994a0013bad2b0e1bc2ea93504` | `README.md`, the START, RELEASE, and DEPLOY workflows, `docs/GOVERNANCE.md`, `docs/LANE.md`, `docs/LIFECYCLE-COMPLETION.md`, and the invocation guide and catalog establish lifecycle ownership. |
+| Canvas OS `45c132b6c9297141dc3b63427427e83ea6df8b34` | `README.md`, `scripts/dev.mjs`, `web/observability-workspace.mjs`, and `web/build.mjs` describe Graph UI delegation. `worker/index.js`, `src/config.js`, and `src/agent-api-endpoints.js` were the sources for the optional MCP forwarding and sanitized readiness proposal. |
+| Graph `ba0dc97caa2689261e224d531acd3ecd93ea4b93` | `README.md`, `canvas/src/App.tsx`, `canvas/src/pages/Canvas.tsx`, `mcp/server.js`, `mcp/README.md`, and `cloudflare/workers/agentic-graph-mcp/index.ts` describe Markdown/frontmatter state, Canvas entry points, local stdio MCP, and optional Worker surfaces. |
+
+Evidence gaps recorded in that review include a reproducible first-mission input, sanitized development `/api/ready` output, mobile inspection, live deployment identity, and buyer or payment evidence.
+
 ## Claim-to-source joins
 
 | Claim | Source paths | Disposition |

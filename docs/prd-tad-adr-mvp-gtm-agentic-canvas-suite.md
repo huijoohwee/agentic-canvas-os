@@ -143,11 +143,17 @@ Always-load delta: zero. Runtime modules/dependencies added: zero. Future change
 
 One small authorized repository, one digest-bound review, one source-linked brief, and a human walkthrough. No new dependency, hosted source storage, model call, payment API, or automatic effect. MVP acceptance requires AC-01-AC-05 and AC-07; AC-06 is the separate first-dollar test. The current Graph candidate passed both local browser journeys at 390 x 844, but AC-02, critical-control reachability, two-device parity, customer acceptance, and all deployed layers remain open. This evidence does not establish production readiness.
 
+The earlier observability proposal identified a follow-up experiment using one pinned Graph mission seed. In a clean offline session, time the path to opening the Graph-owned Dashboard and finding evidence in the mission manifest. Record the seed revision, elapsed time, failure points, and mobile control reachability. Keep authored Markdown/frontmatter and the manifest as separate sources, with the Dashboard showing their evidence.
+
+Optional control-plane evaluation is outside this local pilot. If separately scoped, use the existing [Canvas API and Worker owner](./RUNTIME-READINESS.md) and capture the development `/api/ready` response, inspect browser bundles for secret values, and verify that missing configuration blocks forwarding. Keep provider keys server-side and treat key presence as a boolean. Bind evidence to the checked revision and configured endpoint.
+
 ## GTM
 
 Segment hypothesis: consultants or small engineering teams orienting to unfamiliar repositories; buyer, geography, urgency, budget, and workaround are unknown. Offer: fixed-scope local brief/walkthrough versus manual reading. Measure current effort before quoting; first-dollar test is one accepted manual payment of at least USD $1 or local equivalent. No outreach/payment in this task.
 
 Defer TAM/SAM/SOM until buyer evidence; then size bottom-up and from an independently sourced top-down estimate with geography and uncertainty. Repeat use remains unvalidated.
+
+Setup and integration support is a follow-up offer hypothesis for buyers who need help repeating the workflow. Observe whether a pilot buyer repeats it within one week and record setup and support time. The earlier hosted control-plane offer remains a hypothesis that would require separate demand and operational evidence.
 
 ## 360 degrees coverage and learning
 

@@ -52,7 +52,7 @@ jobs:
         if: matrix.shard == 1
         uses: huijoohwee/agentic-os/.github/actions/owner-reuse@8cf8d9b8427ae722a8d5cdbc116166e40ca9aca7
         with:
-          baseline: 68fe2474e4f73bf22a5a64e483e87bd5decfe1fb
+          baseline: 53f06b486a5283caf78f2a219fe2ae88ddc47f99
       - run: npm ci --ignore-scripts --no-audit --no-fund
       - run: npm run check:ci -- --only=test-${{ matrix.shard }}
 

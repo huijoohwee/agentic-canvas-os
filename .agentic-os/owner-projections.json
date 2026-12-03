@@ -1,0 +1,17 @@
+{
+  "docs/DICTIONARY-BINDING.md": {
+    "owner": "agentic-os",
+    "source": "catalog/dictionaries/DICTIONARY-BINDING.md",
+    "pin": "ce1d2b51cfc5105c98a9a88525434ab389ce811a"
+  },
+  "docs/DICTIONARY-COMMAND.md": {
+    "owner": "agentic-os",
+    "source": "catalog/dictionaries/DICTIONARY-COMMAND.md",
+    "pin": "ce1d2b51cfc5105c98a9a88525434ab389ce811a"
+  },
+  "docs/DICTIONARY-SEMANTIC.md": {
+    "owner": "agentic-os",
+    "source": "catalog/dictionaries/DICTIONARY-SEMANTIC.md",
+    "pin": "ce1d2b51cfc5105c98a9a88525434ab389ce811a"
+  }
+}

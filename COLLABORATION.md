@@ -24,7 +24,13 @@ controller. GitHub authority remains selected by `.github/adlc-authority-policy.
 npm run release:common -- start canvas-presence --write=<paths>
 # author and commit only in the worktree printed by agentic-os
 npm run release:common -- publish --message="<message>"
-npm run release:common -- complete --ref=<lane>
+```
+
+After candidate review and required checks pass, run END from the canonical checkout.
+The pinned release workflow defines which changes the standing grant covers.
+
+```bash
+npm run release:common -- complete-adlc --apply --ref=<lane> --stopped
 ```
 
 Treat every command result as bounded evidence, not inferred authority. Do not

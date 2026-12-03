@@ -117,7 +117,7 @@
     "agentic-commerce-os": "https://codeload.github.com/huijoohwee/agentic-commerce-os/tar.gz/a632166eb8e4258f55301b5089aa78da663e0d21",
     "agentic-design-system": "https://codeload.github.com/huijoohwee/agentic-design-system/tar.gz/d8e5fcb9f71f4731476216f176dfdd13f76ed3ef",
     "agentic-gateway": "https://codeload.github.com/huijoohwee/agentic-gateway/tar.gz/dffaebf4272f0740cff0e634857b5f4929d64b57",
-    "agentic-os": "https://codeload.github.com/huijoohwee/agentic-os/tar.gz/ce1d2b51cfc5105c98a9a88525434ab389ce811a",
+    "agentic-os": "https://codeload.github.com/huijoohwee/agentic-os/tar.gz/a67dc70ed96098f38f260446baa23d1e232f1c60",
     "ajv": "8.20.0",
     "fast-check": "3.23.2",
     "playwright": "1.62.1",
@@ -128,6 +128,12 @@
     "sharp": "0.35.5",
     "@modelcontextprotocol/sdk": "1.32.1",
     "zod": "4.6.6",
-    "undici": "7.30.2"
+    "undici": "7.30.2",
+    "miniflare": {
+      "ws": "8.23.1"
+    },
+    "ajv": {
+      "fast-uri": "3.1.9"
+    }
   }
 }

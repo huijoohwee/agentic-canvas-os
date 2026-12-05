@@ -2,16 +2,16 @@
   "docs/DICTIONARY-BINDING.md": {
     "owner": "agentic-os",
     "source": "catalog/dictionaries/DICTIONARY-BINDING.md",
-    "pin": "9da29577f0309096e85144126e282dface0611a4"
+    "pin": "e77f4fccbf9193cce75c3c708861c60ddba74ada"
   },
   "docs/DICTIONARY-COMMAND.md": {
     "owner": "agentic-os",
     "source": "catalog/dictionaries/DICTIONARY-COMMAND.md",
-    "pin": "9da29577f0309096e85144126e282dface0611a4"
+    "pin": "e77f4fccbf9193cce75c3c708861c60ddba74ada"
   },
   "docs/DICTIONARY-SEMANTIC.md": {
     "owner": "agentic-os",
     "source": "catalog/dictionaries/DICTIONARY-SEMANTIC.md",
-    "pin": "9da29577f0309096e85144126e282dface0611a4"
+    "pin": "e77f4fccbf9193cce75c3c708861c60ddba74ada"
   }
 }

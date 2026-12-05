@@ -114,10 +114,10 @@
     "check:budgets:source": "npm --prefix node_modules/agentic-os run evals && npm run authored-line-budget:check && node --test __tests__/adlc-compatibility.test.mjs __tests__/agentic-os-profile.test.mjs && npm run dictionary-catalog:check"
   },
   "devDependencies": {
-    "agentic-commerce-os": "https://codeload.github.com/huijoohwee/agentic-commerce-os/tar.gz/a632166eb8e4258f55301b5089aa78da663e0d21",
-    "agentic-design-system": "https://codeload.github.com/huijoohwee/agentic-design-system/tar.gz/d8e5fcb9f71f4731476216f176dfdd13f76ed3ef",
-    "agentic-gateway": "https://codeload.github.com/huijoohwee/agentic-gateway/tar.gz/dffaebf4272f0740cff0e634857b5f4929d64b57",
-    "agentic-os": "https://codeload.github.com/huijoohwee/agentic-os/tar.gz/9e007502f2b1aef4d1ebe872a670d35ea355a26f",
+    "agentic-commerce-os": "https://codeload.github.com/huijoohwee/agentic-commerce-os/tar.gz/2c9f5dcff9fc605abe91b508e378a87ffaaf7970",
+    "agentic-design-system": "https://codeload.github.com/huijoohwee/agentic-design-system/tar.gz/e30a5b39fc7a4b70d227b26db05ff9ea280f868a",
+    "agentic-gateway": "https://codeload.github.com/huijoohwee/agentic-gateway/tar.gz/8a6c280a80c4afaa0ee13c8bcc6e27759d3d7b48",
+    "agentic-os": "https://codeload.github.com/huijoohwee/agentic-os/tar.gz/b1c7ec9f31d66d5fe0514c49bdc82a7b179b675e",
     "ajv": "8.20.0",
     "fast-check": "3.23.2",
     "playwright": "1.62.1",

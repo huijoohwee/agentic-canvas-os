@@ -29,7 +29,7 @@ These instructions apply under `docs/`. They contain only durable behavior that 
 ## Start Here
 
 - Read `FACTS.md` for source precedence and repository truth.
-- Continuously comply with the pinned `node_modules/agentic-os/templates/SYSTEM-PROMPT-RUNTIME.md`.
+- Continuously comply with the pinned `node_modules/agentic-os/guides/SYSTEM-PROMPT-RUNTIME.md`.
 - Run the pinned `node_modules/agentic-os/docs/START-WORKFLOW.md` before repository mutation or runtime-readiness work.
 - Load only the owner documents needed for the task; do not read the whole documentation tree by default.
 - Use `node_modules/agentic-os/docs/RELEASE-WORKFLOW.md` only when integration or release is explicitly in scope.

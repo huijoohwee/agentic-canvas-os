@@ -2,7 +2,7 @@
 title: "agentic-graph Agentic Canvas OS Docs"
 graphId: "md:agentic-graph-agentic-canvas-os-doc-readme"
 doc_type: "Agentic OS Docs Index"
-date: "2026-07-18"
+date: "2026-12-06"
 lang: "en-US"
 schema: "agentic-canvas-os-doc-index/v1"
 frontmatter_contract: "required"
@@ -125,7 +125,7 @@ For delivery planning or repeated mechanical failure, lazy-load only
 - A caller can coordinate named profiles through immutable private Context records and their generated Kanban view instead of hidden in-process subagent swarms.
 - A caller follows `TODO.md` to the private workspace's exact Context records; flat monthly shards remain immutable history.
 - A task can preserve planning history through one base-absent Context record in the active month whose complete row passes the 11-cell, non-empty, 50-word directive, and dated-section release gate.
-- Shared check discovery belongs to `agentic-os/catalog/repository-checks.json`; it references repository-owned profiles, package scripts, and workflows. Executable tests and fixtures stay with their source owners; `VALIDATION-RUNBOOK.md` retains Canvas validation guidance. Combined results identify repository, revision, command, coverage, and outcome without implying ecosystem-wide E2E or Production readiness.
+- Shared check discovery belongs to `agentic-os/test/repositories.json`; it references repository-owned profiles, package scripts, and workflows. Executable tests and fixtures stay with their source owners; `VALIDATION-RUNBOOK.md` retains Canvas validation guidance. Combined results identify repository, revision, command, coverage, and outcome without implying ecosystem-wide E2E or Production readiness.
 - A caller can discover callable tool functions and enable or disable logical toolsets per platform without copying a registry or granting global access.
 - A caller can route web search, image generation, TTS, and cloud browser tools through existing `agentic-graph` infrastructure with per-tool provider state, approval gates, and cost logs.
 - A caller can opt into Tool Search so eligible MCP and non-core plugin schemas stay behind session-scoped metadata search and exact definition loading while the real tool gateway retains execution policy.

@@ -283,7 +283,7 @@ prompt_presets:
 
 Launch Copilot r3 is an on-demand native Graph composition action. Its shared
 prompt, five-role source joins, claim validator and document serializer live in
-[Graph's native contract](https://github.com/huijoohwee/agentic-graph/blob/2bb9fff351e820ed339b45db7b54c2d3189806e6/mcp/agent-graph/launch-copilot-contract.js); consumers load that owner without copying it
+[Graph's native contract](https://github.com/huijoohwee/agentic-graph/blob/a68531c267dae3ef5cc97dba6f94ab096b398338/mcp/agent-graph/launch-copilot-contract.js); consumers load that owner without copying it
 into a preset or adding a provider route. Graph retains import/parse, selection,
 Chat, canvas and workspace persistence. An editable outline is explicitly not
 AI drafting. Validation proves source membership only; human review and OS

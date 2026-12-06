@@ -24,7 +24,7 @@ source_docs:
   - "IMPLEMENTATION-RUN-OBSERVATION.md"
   - "REPOSITORY-PACKING.md"
   - "VOICE-STUDIO.md"
-  - "$GITHUB_ROOT/agentic-canvas-os/node_modules/agentic-os/docs/adlc-runtime-rules.md"
+  - "$GITHUB_ROOT/agentic-os/docs/adlc-runtime-rules.md"
 publish_policy: "Dev-only until explicit operator approval"
 runtime_scope: "shared invocation metadata; execution remains consumer-owned"
 runtime_claim: "dictionary content for shared hash invocation utilities; no separate semantic registry"
@@ -279,7 +279,7 @@ Dictionary references resolve within this directory. Runtime and approval claims
 | `#webmcp` | Browser-local W3C Model Context surface scope for in-page tool registration and inspection. | A request routes to a browser-local `agentic-graph.inspect_local_*` or `agentic-graph.control_local_*` tool instead of a local, Pages, or control-plane MCP owner. | The recorded API revision in `@webmcp-surface` resolves; an absent registration API fails visibly as an unavailable surface before any tool is advertised, and the token grants no model, network, camera, persistence, Prod, or Cloudflare authority. |
 | `#repository-packing` | Deterministic, bounded conversion of one exact local Git worktree into one AI-friendly content-addressed Markdown artifact. | `/repository.pack #repository-packing @repository-root @runtime-proof` requests the local stdio MCP owner. | Canonical Git discovery, typed omissions, source and artifact digests, path containment, atomic publication, independence proof, and zero network, model, token, cost, Prod, and Cloudflare activity are explicit. |
 | `#git-remote` | Browser Git object/ref operations with remote transport isolated behind a Dev Worker relay. | `/git.run` inspects, commits, clones, fetches, or pushes a configured remote. | Exact object hashing, atomic authority rejection, active persistence, bounded transport, expected-old ref checks, typed conflicts, and Worker-only credentials are proven. |
-| `#git-collaboration` | Git collaboration rules. | A task enters any git stage from session start through cleanup. | Read `docs/documents/git-guidelines.md` for the registered check and `$GITHUB_ROOT/agentic-canvas-os/node_modules/agentic-os/docs/adlc-runtime-rules.md` for lifecycle policy; the focused checker reports registration parity. |
+| `#git-collaboration` | Git collaboration rules. | A task enters any git stage from session start through cleanup. | Read `docs/documents/git-guidelines.md` for the registered check and `$GITHUB_ROOT/agentic-os/docs/adlc-runtime-rules.md` for lifecycle policy; the focused checker reports registration parity. |
 | `#multi-provider-file-sync` | Bidirectional file or directory transfer through a provider-neutral browser contract. | `/file.sync` pulls or pushes a configured provider prefix. | Provider capability, pagination, hash semantics, per-file outcomes, both-sides-changed conflicts, size/time bounds, offline FIFO, and secret-free browser payloads are proven. |
 | `#canvas` | Source-backed Canvas projection. | Runtime state must render as graph, table, Agentic OS, or Storyboard surface. | Existing Canvas owners render without dashboard-only storage. |
 | `#canvas-node` | Canvas graph node selection, creation, opening, linking, or deletion intent. | A command acts on a node, creates a node, or needs selected-node context. | Node id, type, label, graph point, mutation owner, and selection state are explicit. |
@@ -518,7 +518,7 @@ semantic:
 |---|---|
 | `#agentic-graph` | `FACTS.md` direct-resolution entry for deterministic source-backed graph semantics with agentic-graph as executable owner. |
 | `#application-composition` | `FACTS.md` direct-resolution entry for exact component, interface, capability, and dependency planning. |
-| `#reverse-engineering` | `$GITHUB_ROOT/agentic-canvas-os/node_modules/agentic-os/skills/software-forensics/SKILL.md` source contract for evidence separation and bounded native metadata inspection. |
+| `#reverse-engineering` | `$GITHUB_ROOT/agentic-os/skills/software-forensics/SKILL.md` source contract for evidence separation and bounded native metadata inspection. |
 | `#adlc-observability` | `FACTS.md` direct-resolution entry for immutable-ledger ADLC graph observation. |
 | `#role-based-agent-team` | `FACTS.md` direct-resolution entry for exact role-based team semantics without authority inference. |
 | `#truth` | `FACTS.md` direct-resolution entry for shared source-backed facts. |

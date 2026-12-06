@@ -50,7 +50,7 @@ This source cleanup changes no retained recovery records, refs or provider state
 This repository consumes one pinned global ADLC harness. Read [AGENTS.md](./AGENTS.md)
 first and continuously comply with the installed owners:
 
-- `node_modules/agentic-os/templates/SYSTEM-PROMPT-RUNTIME.md`
+- `node_modules/agentic-os/guides/SYSTEM-PROMPT-RUNTIME.md`
 - `node_modules/agentic-os/docs/adlc-runtime-rules.md`
 - `node_modules/agentic-os/docs/START-WORKFLOW.md`
 - `node_modules/agentic-os/docs/RELEASE-WORKFLOW.md`
@@ -105,11 +105,12 @@ Follow the pinned `node_modules/agentic-os/docs/START-WORKFLOW.md` and
 work and affected checks, LAND/publish, then END; inspect unpublished commits
 even when the worktree is clean. Parking requires an explicit owner decision.
 `npm run release:common` delegates directly to the pinned shared owner.
-Required checks, protected integration, integration proof, retirement, exact
-worktree quarantine, canonical synchronization, deployment, and rollback remain
-separate authorized receipts. The ACOS profile permits quarantine of an exact
-eligible worktree projection and registration only; branches, refs, and
-unreachable objects remain retained.
+Required checks, independent candidate review (`evaluator != implementer`), protected
+integration, integration proof, retirement, exact `remove-clean` worktree cleanup,
+canonical synchronization, deployment, and rollback remain separate authorized
+receipts under a hard USD 0 cap. The committed ACOS profile removes an exact
+integrated clean worktree without force, quarantines ignored local bytes, and
+retains dirty/uncertain checkouts, branches, reflogs, and Git objects.
 
 Run the complete product collaboration and runtime-identity proof with:
 

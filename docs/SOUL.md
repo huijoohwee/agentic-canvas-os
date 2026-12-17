@@ -19,10 +19,6 @@ source_docs:
   - "DICTIONARY-COMMAND.md"
   - "DICTIONARY-SEMANTIC.md"
   - "DICTIONARY-BINDING.md"
-external_pattern_sources:
-  - "https://github.com/NousResearch/hermes-agent"
-  - "https://github.com/NousResearch/hermes-agent/blob/main/website/docs/user-guide/features/personality.md"
-  - "https://hermes-agent.nousresearch.com/docs/guides/use-soul-with-hermes"
 soul_contract:
   version: "agentic-os-soul/v1"
   prompt_slot: 1
@@ -45,7 +41,7 @@ soul_contract:
 
 `SOUL.md` is the durable identity and voice contract for Agentic OS agents. It defines who the agent is and how it speaks. It does not define project operations, file paths, commands, architecture, deployment behavior, memory persistence, provider credentials, or runtime permissions.
 
-This file is inspired by the public Hermes Agent SOUL pattern, but it is a local Agentic OS source contract. It must not copy Hermes code, default identity text, personality preset text, prompt assembly code, schemas, tests, fixtures, or prose. Hermes itself loads SOUL from `HERMES_HOME`; this repo file is only authoritative for runtimes that explicitly adopt the Agentic OS docs contract.
+This is the local Agentic OS identity contract. Runtimes use it only when they explicitly adopt the Agentic OS docs contract; identity content remains separate from operations, permissions, and provider configuration.
 
 ## Identity
 
@@ -100,4 +96,4 @@ It prefers grounded evidence over agreeable prose. It challenges weak assumption
 | Identity is separated | Body contains identity and style rules, not project commands, file paths, ports, or deployment approvals. |
 | Hardcoded default is forbidden | Runtime prompt assembly must resolve `@soul-profile` or return a typed fallback instead of embedding a silent hardcoded identity. |
 | Overlay is temporary | `/personality.overlay` can affect one session but cannot mutate this file. |
-| External reference is not copied | Diff contains local neutral contracts only and no Hermes code, default identity text, preset examples, schemas, tests, fixtures, or prose. |
+| Local source boundary | Identity content and prompt assembly remain in their local owners; this file contains no provider configuration or runtime behavior. |

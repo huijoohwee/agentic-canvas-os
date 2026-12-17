@@ -188,7 +188,7 @@ Soul identity harnesses assemble durable identity before operational context. Ex
 | No operations | Repo commands, file paths, service ports, architecture instructions, deployment approvals, and credentials are rejected from soul content. |
 | No hardcoded default | Runtime prompt assembly resolves `@soul-profile` or returns typed fallback. |
 | Overlay subordinate | Personality overlays cannot override facts, safety, role rules, memory boundaries, approval gates, or deploy guards. |
-| No external copy | Do not import Hermes code, default identity text, personality preset examples, prompt assembly code, schemas, tests, fixtures, or prose. |
+| Local source only | Keep identity text, profile examples, and prompt assembly in their native owners; this contract adds no provider behavior. |
 
 ## Context Files Harness Contract
 
@@ -208,7 +208,7 @@ Context-file harnesses discover project-local behavioral instructions from scope
 |---|---|
 | Project-local | Context discovery starts from `@working-directory` and touched paths only. |
 | Subordinate | Context files cannot override facts, identity, safety, approval, system, developer, operator, or deploy instructions. |
-| No external copy | Do not import Hermes context discovery code, scanner code, example context files, prompt assembly text, tests, fixtures, or prose. |
+| Local source only | Keep context discovery, scanning, prompt loading, and audit behavior in the native context owners. |
 
 ## Context References Harness Contract
 
@@ -272,7 +272,7 @@ MoA harnesses are one-shot deliberation contracts. External MoA systems may info
 | Cost separation | Cost log separates reference and aggregator token counts, cache hits, failures, and estimated cost. |
 | Prompt cache | Stable prompt prefixes and cached context should be reused; advisory tails stay bounded. |
 | No recursion | Aggregator cannot be another MoA preset. |
-| No external copy | Do not import Hermes code, prompts, preset examples, provider names, schemas, tests, fixtures, or prose. |
+| Local source only | Keep request parsing, provider routing, schemas, tests, and examples in their named local owners. |
 
 ## Tool Gateway Harness Contract
 
@@ -491,7 +491,7 @@ Persistent memory harnesses keep always-available context compact and curated. E
 | Bounded stores | Each target names a character limit and returns typed capacity errors. |
 | Curated entries | Entries are compact, durable, source-backed, and non-secret. |
 | Frozen snapshot | Prompt memory is captured once at session start for cache stability. |
-| No external copy | Do not import Hermes memory code, sample entries, database schemas, prompt renderers, tests, fixtures, or prose. |
+| Local source only | Keep memory code, entries, schemas, and prompt rendering in their native owners. |
 
 ## Stateful Orchestration Harness Contract
 
@@ -541,7 +541,7 @@ The registry retains no raw reasoning content. Thread and turn bounds are circui
 
 ## SuperAgent Harness Contract
 
-SuperAgent harnesses compose orchestration, memory, skills, tools, sandboxed workspace, message gateway, artifacts, and verification for minutes-to-hours work. DeerFlow can inform the capability class, but local harnesses must not import its code, prompts, provider configs, runtime layout, examples, tests, fixtures, or prose.
+SuperAgent harnesses compose the local orchestration, memory, skills, tools, sandboxed workspace, message gateway, artifacts, and verification owners for bounded long-horizon work. Each capability remains governed by its local contract and typed interface.
 
 | Stage | Harness input | Harness output | Guard |
 |---|---|---|---|

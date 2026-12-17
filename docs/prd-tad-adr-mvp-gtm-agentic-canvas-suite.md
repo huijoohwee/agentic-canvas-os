@@ -116,7 +116,7 @@ This design record names owners and boundaries; it does not prove hosted operati
 
 Identity, context, skill use, tool routing, bounded consultation, collaboration, and long-horizon work follow the Canvas, Graph, and Agentic OS owner contracts and their generic harness assertions. External project examples are explanatory context only; they establish no runtime owner, product requirement, or dependency.
 
-Shared-skill disposition: no-change — this source update records local contract ownership and updates harness assertions; portable Skills sources and their consumers remain unchanged.
+Shared-skill disposition: no-change: this update records local ownership and harness assertions; portable Skills and their consumers remain unchanged.
 
 ### Deployment boundary register
 

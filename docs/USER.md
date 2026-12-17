@@ -17,9 +17,6 @@ source_docs:
   - "MEMORY.md"
   - "SOUL.md"
   - "AGENTS.md"
-external_pattern_sources:
-  - "https://github.com/NousResearch/hermes-agent"
-  - "https://hermes-agent.nousresearch.com/docs/user-guide/features/memory"
 user_profile_contract:
   version: "agentic-os-user-profile/v1"
   owner: "operator"
@@ -84,4 +81,4 @@ No profile entries are asserted by this file. Add entries only through `/user.pr
 | Profile is bounded | Any write checks character limit before persistence. |
 | Profile is explicit | Entries cite operator statement or approval; unsupported inferences are rejected. |
 | Profile is separate | Project operations stay in `AGENTS.md`; agent notes stay in `MEMORY.md`; identity stays in `SOUL.md`. |
-| External reference is not copied | Diff contains local neutral contracts only and no Hermes memory code, sample entries, database schema, tests, fixtures, or prose. |
+| Local source boundary | User profile entries and persistence remain in their native owners; this file adds no runtime or provider dependency. |

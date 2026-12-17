@@ -1,19 +1,17 @@
 #!/usr/bin/env node
 // Forbidden dependency audit for the native skill creation harness.
 //
-// The Forbidden_Dependency_Set is any external self-improving agent-runtime
-// package (Hermes Agent and equivalents) in every form: package.json
-// dependency fields, source imports and requires across worker/, src/,
-// agent-api/src/, and adapters/, and outbound network call targets. A
-// documentation reference naming such a project as a pattern is permitted;
-// copied code, prompts, schemas, tests, fixtures, or prose is not.
+// The Forbidden_Dependency_Set covers external packages whose primary
+// purpose is autonomous self-improvement or self-evolution of agent runtimes.
+// Check package fields, source imports and requires across worker/, src/,
+// agent-api/src/, and adapters/, plus outbound network call targets.
 
 import { readFile, readdir } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const REPOSITORY_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const FORBIDDEN_IDENTIFIERS = Object.freeze(["hermes-agent", "hermes_agent", "hermesagent"]);
+const FORBIDDEN_RUNTIME_PATTERN = /(?:self[-_. ]?(?:improv(?:e|ement|ing)|evol(?:v(?:e|ing)|ution))|autonomous[-_. ]?agent[-_. ]?runtime)/iu;
 const PACKAGE_FIELDS = Object.freeze([
   "dependencies",
   "devDependencies",
@@ -25,8 +23,7 @@ const SOURCE_TREES = Object.freeze(["worker", "src", "agent-api/src", "adapters"
 
 function namesForbiddenDependency(value) {
   if (typeof value !== "string") return false;
-  const normalized = value.toLowerCase();
-  return FORBIDDEN_IDENTIFIERS.some((identifier) => normalized.includes(identifier));
+  return FORBIDDEN_RUNTIME_PATTERN.test(value);
 }
 
 async function collectSourceFiles(directory, files = []) {

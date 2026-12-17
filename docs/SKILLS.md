@@ -24,8 +24,6 @@ source_docs:
 external_pattern_sources:
   - "https://learn.chatgpt.com/docs/customization/overview"
   - "https://agentskills.io/specification"
-  - "https://hermes-agent.nousresearch.com/docs/user-guide/features/skills"
-  - "https://github.com/bytedance/deer-flow"
   - "https://github.com/vinhhien112/Three.js-Object-Sculptor-Codex-Plugin"
 publish_policy: "Dev-only until explicit operator approval"
 runtime_scope: "metadata-first skill discovery and routing contracts"

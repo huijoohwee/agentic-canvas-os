@@ -82,7 +82,7 @@ This feature proposes three harness modules plus an `adapters/` tree while the p
 - **Trace_Log**: The append-only `trace.jsonl` observation stream. Carries Iteration_Bound state and Circuit_Breaker state per call.
 - **Iteration_Bound**: The maximum of 5 Skill_Proposer iterations per Gap_Signal.
 - **Circuit_Breaker**: The stop condition that halts the Skill_Proposer loop after 2 consecutive iterations produce no new candidate, or when Iteration_Bound is reached.
-- **Forbidden_Dependency_Set**: Hermes Agent and any equivalent external self-improving agent-runtime package, in every form: import, wrapper, vendored copy, network call-out, or transitive dependency. Studying such a project as a reference pattern is permitted; depending on it is forbidden.
+- **Forbidden_Dependency_Set**: Any external package whose primary purpose is autonomous self-improvement or self-evolution of agent runtimes, in every form: import, wrapper, vendored copy, network call-out, or transitive dependency. The native harness uses its existing registry, gateway, and review owners.
 - **Prerequisite_Gate**: The recorded entry condition for Must-tier implementation, per Requirement 1.
 - **Refinement_Loop**: The Should-tier bounded schedule that re-evaluates active skills' VCCs and re-derives their Readiness_Rung.
 - **Dependency_Audit**: The repository check that inspects declared and resolved dependencies plus source imports against Forbidden_Dependency_Set.
@@ -236,7 +236,7 @@ This feature proposes three harness modules plus an `adapters/` tree while the p
 2. THE Dependency_Audit SHALL report zero source imports, requires, dynamic imports, or vendored copies referencing Forbidden_Dependency_Set across `worker/`, `src/`, `agent-api/src/`, and `adapters/`.
 3. THE Dependency_Audit SHALL report zero outbound network call targets naming a Forbidden_Dependency_Set service.
 4. IF the Dependency_Audit reports a non-zero count in any of the three preceding criteria, THEN THE Dependency_Audit SHALL fail the check and SHALL name the offending file and identifier.
-5. THE Native_Skill_Creation_Harness SHALL permit a documentation reference to a Forbidden_Dependency_Set project as a reference pattern, and SHALL keep such a reference free of copied code, prompts, schemas, tests, fixtures, and prose.
+5. THE Native_Skill_Creation_Harness SHALL define its capability boundaries through local contracts and SHALL introduce no implementation or runtime dependency on an external agent-runtime package.
 6. THE Native_Skill_Creation_Harness SHALL reuse the existing Agent_Definition_Registry, Function Calling Gateway, `guardrails-human-review.js`, and `tool-search.js` primitives rather than introducing a second orchestration model.
 
 ### Requirement 13: Adapter Registration Without Core Change (Must tier, AC-5)

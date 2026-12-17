@@ -112,6 +112,12 @@ flowchart LR
 
 This design record names owners and boundaries; it does not prove hosted operation or authorize an external effect.
 
+### Reference and Skills disposition
+
+Identity, context, skill use, tool routing, bounded consultation, collaboration, and long-horizon work follow the Canvas, Graph, and Agentic OS owner contracts and their generic harness assertions. External project examples are explanatory context only; they establish no runtime owner, product requirement, or dependency.
+
+Shared-skill disposition: no-change: this update records local ownership and harness assertions; portable Skills and their consumers remain unchanged.
+
 ### Deployment boundary register
 
 | Effect | Owner | Current evidence | Readiness state |

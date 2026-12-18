@@ -68,6 +68,7 @@
     "doctor:product": "node ./scripts/doctor.mjs",
     "lane": "agentic-os start",
     "land": "agentic-os land",
+    "end": "agentic-os release-common complete-adlc --apply",
     "successor": "agentic-os successor",
     "status": "agentic-os status",
     "reap": "agentic-os reap",

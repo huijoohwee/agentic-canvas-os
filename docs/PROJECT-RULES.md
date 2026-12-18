@@ -52,8 +52,8 @@ document can express the same contract.
 ## Agentic Orchestration Layer
 
 - `agentic-os` ADLC is the single lifecycle owner; follow the pinned
-  `node_modules/agentic-os/docs/RELEASE-WORKFLOW.md`, through the native
-  `npm run release:common` entry point. On authorized END, ACOS removes only
+  `node_modules/agentic-os/docs/RELEASE-WORKFLOW.md`, through
+  `npm run end -- --ref=<lane> --stopped`. On authorized END, ACOS removes only
   an exactly integrated, clean linked-worktree projection and registration;
   dirty, ignored, or uncertain bytes are preserved or block cleanup. Local and
   remote branches, remote-tracking refs, reflogs, and Git objects remain. Each

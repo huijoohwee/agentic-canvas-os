@@ -21,22 +21,23 @@ controller. GitHub authority remains selected by `.github/adlc-authority-policy.
 ## Author and publish a scoped change
 
 ```bash
-npm run release:common -- start canvas-presence --write=<paths>
+npm run lane -- canvas-presence --write=<paths>
 # author and commit only in the worktree printed by agentic-os
-npm run release:common -- publish --message="<message>"
+npm run land -- --message="<message>"
 ```
 
-After candidate review and required checks pass, run END from the canonical checkout.
-The pinned release workflow defines which changes the standing grant covers.
+After candidate review and required checks pass, stop lane writers and run END from the
+canonical checkout. The pinned profile selects eligible effects and standing-grant scope.
 
 ```bash
-npm run release:common -- complete-adlc --apply --ref=<lane> --stopped
+npm run end -- --ref=<lane> --stopped
 ```
 
-Treat every command result as bounded evidence, not inferred authority. Do not
-replace the installed start workflow with raw worktree creation, branch adoption,
-lease repair, or direct protected-branch publication. Use `doctor`, `status`,
-`lane`, `land`, and `reap` directly only for diagnostics or bounded recovery.
+Use exact `complete` status as the receipt. If END names a missing condition, resolve
+it and retry the same command; reuse valid approval and checks while their inputs remain
+unchanged. Use recovery commands only for a blocker END identifies. Do not replace the
+installed workflow with raw worktree creation, branch adoption, lease repair, or direct
+protected-branch publication.
 
 ## Observe or reconcile canonical state
 

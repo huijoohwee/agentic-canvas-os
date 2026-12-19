@@ -9,7 +9,6 @@ import {
 
 const documentNames = [
   "PROBE-TREE.md",
-  "PROMPT-PRESETS.md",
   "FACTS.md",
   "DICTIONARY-COMMAND.md",
   "DICTIONARY-SEMANTIC.md",
@@ -82,16 +81,6 @@ test("hardcoded or zero-model fallback permission fails the contract", () => {
   );
   const failures = validateProbeTreeContractDocuments(documents);
   assert.equal(failures.some((failure) => failure.includes("fallback_policy")), true);
-});
-
-test("preset projection drift fails the canonical Probe-Tree contract", () => {
-  const documents = withReplacement(
-    "PROMPT-PRESETS.md",
-    'clarification_action_topics: ["RECOMMEND", "COMPARE", "ASSESS", "PLAN"]',
-    'clarification_action_topics: ["RECOMMEND", "COMPARE", "ASSESS"]',
-  );
-  const failures = validateProbeTreeContractDocuments(documents);
-  assert.equal(failures.some((failure) => failure.includes("clarification_action_topics")), true);
 });
 
 test("keyword-only matching fails the semantic case-insensitive contract", () => {

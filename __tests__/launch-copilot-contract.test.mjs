@@ -6,7 +6,7 @@ test("Launch Copilot contract duplicate is retired in favor of Graph single owne
   assert.equal(existsSync("src/launch-copilot-contract.js"), false);
   const pkg = JSON.parse(readFileSync("package.json", "utf8"));
   assert.deepEqual(pkg.dependencies ?? {}, {});
-  const presetsDoc = readFileSync("docs/PROMPT-PRESETS.md", "utf8");
-  assert.doesNotMatch(presetsDoc, /\.\.\/src\/launch-copilot-contract\.js/);
-  assert.match(presetsDoc, /mcp\/agent-graph\/launch-copilot-contract\.js/);
+  const reference = readFileSync('docs/PROMPT-PRESETS.md', 'utf8');
+  assert.match(reference, /agentic-gateway\/catalog\/PROMPT-PRESETS\.md/);
+  assert.doesNotMatch(reference, /^prompt_presets:/m);
 });

@@ -21,7 +21,6 @@ const CONTRACT = Object.freeze({
 export function validateProbeTreeContractDocuments(documents) {
   const failures = [];
   const probeTree = requireDocument(documents, PROBE_TREE_DOCUMENT_NAME, failures);
-  const promptPresets = requireDocument(documents, "PROMPT-PRESETS.md", failures);
   const facts = requireDocument(documents, "FACTS.md", failures);
   const command = requireDocument(documents, "DICTIONARY-COMMAND.md", failures);
   const semantic = requireDocument(documents, "DICTIONARY-SEMANTIC.md", failures);
@@ -45,25 +44,6 @@ export function validateProbeTreeContractDocuments(documents) {
     if (actual !== expected) failures.push(`${PROBE_TREE_DOCUMENT_NAME}: ${field} must be ${JSON.stringify(expected)}`);
   }
 
-  const preset = extractPreset(promptPresets, PROBE_TREE_PRESET_ID);
-  if (!preset) return [`PROMPT-PRESETS.md: missing ${PROBE_TREE_PRESET_ID} preset`];
-
-  const semanticContract = readPresetJsonField(preset, "semantic_contract", failures);
-  if (semanticContract !== PROBE_TREE_DOCUMENT_NAME) {
-    failures.push(`PROMPT-PRESETS.md: semantic_contract must be ${JSON.stringify(PROBE_TREE_DOCUMENT_NAME)}`);
-  }
-  const topics = readPresetJsonField(preset, "clarification_action_topics", failures);
-  if (JSON.stringify(topics) !== JSON.stringify(PROBE_TREE_CLARIFICATION_TOPICS)) {
-    failures.push(`PROMPT-PRESETS.md: clarification_action_topics must be ${PROBE_TREE_CLARIFICATION_TOPICS.join(", ")}`);
-  }
-
-  for (const [field, expected] of Object.entries(CONTRACT)) {
-    const actual = typeof expected === "number"
-      ? readPresetNumberField(preset, field, failures)
-      : readPresetJsonField(preset, field, failures);
-    if (actual !== expected) failures.push(`PROMPT-PRESETS.md: ${field} must be ${JSON.stringify(expected)}`);
-  }
-
   requireMarkers(probeTree, `${PROBE_TREE_DOCUMENT_NAME} contract`, [
     ...PROBE_TREE_CLARIFICATION_TOPICS,
     "semantic and case-insensitive",
@@ -73,16 +53,6 @@ export function validateProbeTreeContractDocuments(documents) {
     "distinct missing decision variable",
     "runtime-recognized selected-child terminal continuation",
     "selected child card and its committed Output",
-    "active Chat provider, endpoint, and model",
-    "query-specific hardcoding",
-    "zero-model fallback cards",
-  ], failures);
-  requireMarkers(preset, "PROMPT-PRESETS.md Probe-Tree projection", [
-    `semantic_contract: "${PROBE_TREE_DOCUMENT_NAME}"`,
-    ...PROBE_TREE_CLARIFICATION_TOPICS,
-    "semantic and case-insensitive",
-    "2-4 bounded, editable next-question cards",
-    "runtime-recognized selected-child terminal continuation",
     "active Chat provider, endpoint, and model",
     "query-specific hardcoding",
     "zero-model fallback cards",

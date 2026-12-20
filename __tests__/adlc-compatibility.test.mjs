@@ -28,13 +28,14 @@ test("ACOS pins one reviewed ADLC package and delegates lifecycle commands direc
   assert.equal(lock.packages["node_modules/agentic-os"].resolved, AGENTIC_OS_PIN);
   assert.equal(lock.packages["node_modules/agentic-os"].integrity, AGENTIC_OS_INTEGRITY);
   assert.deepEqual(Object.fromEntries([
-    "setup", "doctor", "lane", "land", "release:common", "status", "reap", "queue:show",
-    "autonomy-class", "git:configure", "sync:canonical",
+    "setup", "doctor", "lane", "land", "end", "release:common", "status", "reap",
+    "queue:show", "autonomy-class", "git:configure", "sync:canonical",
   ].map(name => [name, pkg.scripts[name]])), {
     setup: "agentic-os setup",
     doctor: "agentic-os doctor",
     lane: "agentic-os start",
     land: "agentic-os land",
+    end: "agentic-os release-common complete-adlc --apply",
     "release:common": "agentic-os release-common",
     status: "agentic-os status",
     reap: "agentic-os reap",
@@ -43,6 +44,7 @@ test("ACOS pins one reviewed ADLC package and delegates lifecycle commands direc
     "git:configure": "agentic-os git-configure",
     "sync:canonical": "agentic-os canonical-sync",
   });
+  assert.equal(pkg.scripts.finish, undefined);
 });
 
 test("global ADLC guidance and runtime prompt remain the installed SSOT", () => {

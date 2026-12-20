@@ -72,7 +72,6 @@
     "successor": "agentic-os successor",
     "status": "agentic-os status",
     "reap": "agentic-os reap",
-    "finish": "agentic-os finish",
     "release:common": "agentic-os release-common",
     "queue:show": "agentic-os queue show",
     "autonomy-class": "agentic-os autonomy-class",

@@ -86,9 +86,9 @@ export function validateUrlIngestContractDocuments(documents) {
     URL_INGEST_INVOCATION.executionTool,
     "guarded browser WebMCP",
     "typed imported, blocked, or failed result",
-    "without a second importer",
-    "Prod mutation",
-    "Cloudflare deployment",
+    "existing workspace URL intake",
+    "Source Files",
+    "Canvas projection owners",
   ], failures);
   requireExactCell(
     commandCells[2],

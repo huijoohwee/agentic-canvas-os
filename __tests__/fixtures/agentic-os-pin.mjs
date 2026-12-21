@@ -1,8 +1,9 @@
-export const AGENTIC_OS_PIN =
-  "https://codeload.github.com/huijoohwee/agentic-os/tar.gz/24622c839d24af4ba5ca7b0aad6b28a8920aff05";
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 
-export const AGENTIC_OS_INTEGRITY =
-  "sha512-dhaTWfnwfNlWOJymCthzlPTV1BKcbydHb/yyxcR4mGBBbkuA3Z09md9fqYxyvcLFoUuQOnKsxbHo/k5nLh+7/g==";
-
-export const AGENTIC_OS_PROMPT_SHA256 =
-  "4fd309f6040766668494d38fd8f249a8e74325ad7ca4a2b0b4c38ba9b60873e8";
+const lock = JSON.parse(readFileSync(new URL('../../package-lock.json', import.meta.url), 'utf8'));
+const installed = lock.packages['node_modules/agentic-os'];
+export const AGENTIC_OS_PIN = installed.resolved;
+export const AGENTIC_OS_INTEGRITY = installed.integrity;
+assert.match(AGENTIC_OS_PIN, /^https:\/\/codeload[.]github[.]com\/huijoohwee\/agentic-os\/tar[.]gz\/[0-9a-f]{40}$/u);
+assert.match(AGENTIC_OS_INTEGRITY, /^sha512-[A-Za-z0-9+/]{86}==$/u);

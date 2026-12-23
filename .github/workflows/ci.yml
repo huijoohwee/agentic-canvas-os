@@ -50,7 +50,7 @@ jobs:
           node-version: 22
       - name: Enforce shared owner reuse
         if: matrix.shard == 1
-        uses: huijoohwee/agentic-os/.github/actions/owner-reuse@76acf9fe7028f526890aee72ba937dc7a1beb5c4
+        uses: huijoohwee/agentic-os/.github/actions/owner-reuse@f39d37e4afacc3d4410262bcb4b19c159a20996f
         with:
           baseline: 68fe2474e4f73bf22a5a64e483e87bd5decfe1fb
       - run: npm ci --ignore-scripts --no-audit --no-fund

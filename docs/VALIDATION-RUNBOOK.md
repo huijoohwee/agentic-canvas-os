@@ -103,7 +103,7 @@ wc -l "$DOCS_ROOT"/*.md
 ARTIFACT_PATTERN='https?://local'"host"'[:/]|kg_media_'"token"'|data:'"image"'|VIDEO'"DB_API_KEY"'|SENSE'"NOVA_API_KEY"'|generation_'"job_id"'|index_'"job_id"'|upload-'"[0-9a-f]"'|airvio/'"runs"
 ! rg -n "$ARTIFACT_PATTERN" "$DOCS_ROOT"
 EXTERNAL_COPY_PATTERN='agentskills\.io/skills|kawaii Cute expressions|catgirl Neko|MoA provider config example|GEPA optimizer code|DSPy optimizer code|langgraph/graph\.py|StateGraph example|MessagesState example|kimi-agent-swarm/src|moonshotai/kimi-agent-swarm|agent_swarm\.py|kimi swarm provider config example|nemo_agent_toolkit|nvidia_nat|nat/cli|nat/profiler|nat/optimizer|nat/evaluator|tools/tool_search\.py|tests/tools/test_tool_search\.py|openclaw-tool-search-report|tool_search\.py|test_tool_search\.py|prompt_builder\.py|subdirectory_hints\.py|context_references\.py|reference_expander\.py|test_context_references\.py|kanban_runtime\.py|test_kanban\.py|InputGuardrailTripwireTriggered|GuardrailFunctionOutput|needsApproval|needs_approval|function_tool'
-! (rg -n "$EXTERNAL_COPY_PATTERN" "$DOCS_ROOT" "$AGENTIC_CANVAS_OS_ROOT"/agent-api/src/agent-swarm*.js "$AGENTIC_CANVAS_OS_ROOT"/agent-api/src/agent-toolkit*.js "$AGENTIC_CANVAS_OS_ROOT"/__tests__/agent-swarm.test.mjs "$AGENTIC_CANVAS_OS_ROOT"/__tests__/agent-toolkit.test.mjs | rg -v 'VALIDATION-RUNBOOK\.md:[0-9]+:EXTERNAL_COPY_PATTERN=') && ! (git -C "$AGENTIC_CANVAS_OS_ROOT" diff --unified=0 -- agent-api/src/app.js agent-api/src/durable-object-state-store.js worker/agent-state.js worker/index.js __tests__/agent-api-app.test.mjs __tests__/cloudflare-worker.test.mjs __tests__/durable-agent-state.test.mjs | rg '^\+[^+]' | rg "$EXTERNAL_COPY_PATTERN") && git -C "$AGENTIC_CANVAS_OS_ROOT" diff --exit-code -- package-lock.json npm-shrinkwrap.json && ! (git -C "$AGENTIC_CANVAS_OS_ROOT" diff --unified=0 -- package.json | rg '^[+-][[:space:]]*"(dependencies|devDependencies|peerDependencies|optionalDependencies)"')
+! (rg -n "$EXTERNAL_COPY_PATTERN" "$DOCS_ROOT" "$AGENTIC_CANVAS_OS_ROOT"/agent-api/src/agent-swarm*.js "$AGENTIC_CANVAS_OS_ROOT"/agent-api/src/agent-toolkit*.js "$AGENTIC_CANVAS_OS_ROOT"/__tests__/agent-swarm.test.mjs "$AGENTIC_CANVAS_OS_ROOT"/__tests__/agent-toolkit.test.mjs | rg -v 'VALIDATION-RUNBOOK\.md:[0-9]+:EXTERNAL_COPY_PATTERN=') && ! (git -C "$AGENTIC_CANVAS_OS_ROOT" diff --unified=0 -- agent-api/src/app.js agent-api/src/durable-object-state-store.js worker/agent-state.js worker/index.js | rg '^\+[^+]' | rg "$EXTERNAL_COPY_PATTERN") && git -C "$AGENTIC_CANVAS_OS_ROOT" diff --exit-code -- package-lock.json npm-shrinkwrap.json && ! (git -C "$AGENTIC_CANVAS_OS_ROOT" diff --unified=0 -- package.json | rg '^[+-][[:space:]]*"(dependencies|devDependencies|peerDependencies|optionalDependencies)"')
 ```
 Expected:
 
@@ -219,9 +219,6 @@ Run the controller, concrete OpenAI adapter, agentic-graph gateway, and affected
 
 ```bash
 npm --prefix "$AGENTIC_CANVAS_OS_ROOT" run function-gateway:check
-node --test \
-  "$AGENTIC_CANVAS_OS_ROOT/__tests__/agent-api-app.test.mjs" \
-  "$AGENTIC_CANVAS_OS_ROOT/__tests__/cloudflare-worker.test.mjs"
 ```
 
 Expected:
@@ -239,10 +236,7 @@ Expected:
 Run the application-turn controller and affected readiness checks after changing agent-loop transitions, continuation state, streaming, pause and resume, settlement, bounds, or cost evidence:
 
 ```bash
-npm --prefix "$AGENTIC_CANVAS_OS_ROOT" run running-agents:check && npm --prefix "$AGENTIC_CANVAS_OS_ROOT" run durable-agent-state:check && npm --prefix "$AGENTIC_CANVAS_OS_ROOT" run guardrails-human-review:check && npm --prefix "$AGENTIC_CANVAS_OS_ROOT" run agent-runtime-composition:check && npm --prefix "$AGENTIC_CANVAS_OS_ROOT" run agent-orchestration:check && npm --prefix "$AGENTIC_CANVAS_OS_ROOT" run agent-swarm:check && npm --prefix "$AGENTIC_CANVAS_OS_ROOT" run agent-toolkit:check
-node --test \
-  "$AGENTIC_CANVAS_OS_ROOT/__tests__/agent-api-app.test.mjs" \
-  "$AGENTIC_CANVAS_OS_ROOT/__tests__/cloudflare-worker.test.mjs"
+npm --prefix "$AGENTIC_CANVAS_OS_ROOT" run running-agents:check && npm --prefix "$AGENTIC_CANVAS_OS_ROOT" run agent-runtime-composition:check && npm --prefix "$AGENTIC_CANVAS_OS_ROOT" run agent-orchestration:check && npm --prefix "$AGENTIC_CANVAS_OS_ROOT" run agent-swarm:check && npm --prefix "$AGENTIC_CANVAS_OS_ROOT" run agent-toolkit:check
 ```
 
 Expected:
@@ -261,11 +255,7 @@ Expected:
 Run the definition registry and affected readiness checks after changing agent identity, model routes, instructions, optional behavior references, handoffs, revisions, preparation, or output validation:
 
 ```bash
-npm --prefix "$AGENTIC_CANVAS_OS_ROOT" run agent-definitions:check
-npm --prefix "$AGENTIC_CANVAS_OS_ROOT" run model-providers:check && npm --prefix "$AGENTIC_CANVAS_OS_ROOT" run agent-runtime-composition:check
-node --test \
-  "$AGENTIC_CANVAS_OS_ROOT/__tests__/agent-api-app.test.mjs" \
-  "$AGENTIC_CANVAS_OS_ROOT/__tests__/cloudflare-worker.test.mjs"
+npm --prefix "$AGENTIC_CANVAS_OS_ROOT" run agent-runtime-composition:check
 ```
 
 Expected:
@@ -282,12 +272,7 @@ Expected:
 
 Run the focused controller and affected readiness checks after changing deferred catalog shape, search resolution, programmatic availability, or provider-proof boundaries:
 
-```bash
-npm --prefix "$AGENTIC_CANVAS_OS_ROOT" run tool-search:check
-node --test \
-  "$AGENTIC_CANVAS_OS_ROOT/__tests__/agent-api-app.test.mjs" \
-  "$AGENTIC_CANVAS_OS_ROOT/__tests__/cloudflare-worker.test.mjs"
-```
+Run `agentic-os/__tests__/tool-search.test.mjs` in the `agentic-os` checkout; it is not shipped to this repository.
 
 Expected:
 
@@ -436,17 +421,17 @@ repository-contract context; the former bridge is retired and absent.
 | Kanban collaboration | Focused docs route check reports `kanban route consistency ok`; implementation proof remains gated until a touched `agentic-graph` owner exposes row validation, table/Kanban projection, profile binding, worker-process proof, and sync conflicts. |
 | Tools and toolsets | Focused docs route check reports `tools-and-toolsets route consistency ok`; implementation proof remains gated until a touched `agentic-graph` owner exposes tool function catalog, toolset state, platform scope, policy, approval, cost, and fallback proof. |
 | Tool Gateway | Focused docs route check reports `tool-gateway route consistency ok`; implementation proof remains gated until a touched `agentic-graph` owner exposes tool catalog, provider select, web/image/TTS/browser route, schema, approval, egress, cost, and fallback proof. |
-| Function Calling | `npm run function-gateway:check` exits zero with 34 focused checks; the explicit cross-repository proof additionally confirms one real native run-note revision, stable-key `replayed` recovery, and terminal replay with zero provider calls. Live provider, remote Worker, Prod, and Cloudflare execution remain gated. |
-| Agent Definitions | `npm run agent-definitions:check` exits zero; affected composition, app, and Worker tests confirm exact source verification, immutable packets, revision fencing, reference-only authorization, verified handoffs, bounded output validation, sanitized empty-registry readiness, and no provider overclaim. |
+| Function Calling | `npm run function-gateway:check` and the owner suites in `agentic-os/__tests__/` exit zero; the explicit cross-repository proof additionally confirms one real native run-note revision, stable-key `replayed` recovery, and terminal replay with zero provider calls. Live provider, remote Worker, Prod, and Cloudflare execution remain gated. |
+| Agent Definitions | `agentic-os/__tests__/agent-definitions.test.mjs` exits zero; affected composition, app, and Worker tests confirm exact source verification, immutable packets, revision fencing, reference-only authorization, verified handoffs, bounded output validation, sanitized empty-registry readiness, and no provider overclaim. |
 | Private commerce admission | `npm run commerce-admission-provider:check` exits zero; validate caller HMAC, signed local configuration binding for exact intent, inputs, and permit, expiry/tamper/wrong-owner failure, private-route-only access, Durable Object fence/replay, warm-isolate rehydration, and zero writes before configuration acceptance. Do not run a Cloudflare deploy from this repository. |
-| Models and Providers | `npm run model-providers:check` exits zero; Agent Definition, app, and Worker tests confirm exact default precedence, revision fencing, feature and transport matching, strict neutral environment fields, secret redaction, sanitized readiness, and unverified live execution. |
-| Running Agents | `npm run running-agents:check` and `npm run durable-agent-state:check` exit zero; app and Worker tests confirm bounded lifecycle, exclusive continuation, same-loop streaming, same-turn and cross-isolate pause resume, atomic claims, replay fencing, honest costs, and no provider overclaim. |
-| Guardrails, Progressive Agents, Runtime Composition, Orchestration, Agent Swarm, and Agent Toolkit | `npm run guardrails-human-review:check`, `npm run progressive-agents:check`, `npm run agent-runtime-composition:check`, `npm run agent-orchestration:check`, `npm run agent-swarm:check`, and `npm run agent-toolkit:check` exit zero; the combined affected gateway, definition, durable-state, app, and Worker suites confirm authenticated identity, atomic claims and admission quotas, application-authorized digest/evaluator fencing, trust-labelled metadata and exporter isolation, bounded profiles and optimization recommendations, remote-evidence exclusion, honest costs, proposal-only learning, and sanitized readiness. |
+| Models and Providers | `agentic-os/__tests__/model-providers.test.mjs` exits zero; Agent Definition, app, and Worker tests confirm exact default precedence, revision fencing, feature and transport matching, strict neutral environment fields, secret redaction, sanitized readiness, and unverified live execution. |
+| Running Agents | `npm run running-agents:check` and `agentic-os/__tests__/durable-agent-state.test.mjs` exit zero; app and Worker tests confirm bounded lifecycle, exclusive continuation, same-loop streaming, same-turn and cross-isolate pause resume, atomic claims, replay fencing, honest costs, and no provider overclaim. |
+| Guardrails, Progressive Agents, Runtime Composition, Orchestration, Agent Swarm, and Agent Toolkit | `agentic-os/__tests__/guardrails-human-review.test.mjs` and `agentic-os/__tests__/durable-agent-state.test.mjs`, `agentic-os/__tests__/progressive-agents.test.mjs`, `npm run agent-runtime-composition:check`, `npm run agent-orchestration:check`, `npm run agent-swarm:check`, and `npm run agent-toolkit:check` exit zero; the combined affected gateway, definition, durable-state, app, and Worker suites confirm authenticated identity, atomic claims and admission quotas, application-authorized digest/evaluator fencing, trust-labelled metadata and exporter isolation, bounded profiles and optimization recommendations, remote-evidence exclusion, honest costs, proposal-only learning, and sanitized readiness. |
 | Application Composition | `npm run application-composition-contract:check` exits zero and validates the exact host alias tuple, three MCP tool ids, connection-negotiated protocol/capability evidence, exact revisions and schema digests, deterministic immutable plan, opaque integration profiles, bounded existing-owner sequencing, explicit non-automatic migration diagnostics, and no new loop, proxy, silent retry, upgrade, or deploy. |
 | Repository Packing | `npm run repository-packing-contract:check` and the exact agentic-graph focused `repository-pack` contract, runtime, stdio, and independence tests exit zero; proof covers the canonical host tuple and MCP id, Git ignores, byte ordering, hashes, binary and secret handling, traversal and symlink blocks, source drift, hard bounds, self-exclusion, atomic replay, unchanged source, zero network/model/token/cost, and no Prod or Cloudflare action. |
-| Sandbox Agents | `npm run sandbox-provider:check` exits zero; affected app and Worker tests keep default readiness unconfigured; `AGENTIC_SANDBOX_IMAGE=<immutable-digest> npm run sandbox-podman:check` must report a fresh verified proof, 21 checks, real files, argv commands, offline local package installation, internal networking, loopback preview traffic, snapshot seeding, atomic cross-controller resume, zero cost, and zero residual labeled resources. |
-| Tool Search | `npm run tool-search:check` exits zero; app and Worker readiness tests confirm metadata-only initial exposure, exact append-only loading, top-level programmatic preloading, sanitized unconfigured state, and unverified provider context reduction. Real gateway execution remains gated by focused `agentic-graph` proof. |
-| Programmatic Tool Calling | `npm run programmatic-tool-calling:check` exits zero; affected app and Worker tests confirm sanitized unconfigured readiness, and live hosted execution remains gated until a downstream adapter returns exact capability and isolation evidence. |
+| Sandbox Agents | `agentic-os/__tests__/sandbox-agents.test.mjs` and `agentic-os/__tests__/podman-sandbox-provider.test.mjs` exit zero; affected app and Worker tests keep default readiness unconfigured; `AGENTIC_SANDBOX_IMAGE=<immutable-digest> npm run sandbox-podman:check` must report a fresh verified proof, 21 checks, real files, argv commands, offline local package installation, internal networking, loopback preview traffic, snapshot seeding, atomic cross-controller resume, zero cost, and zero residual labeled resources. |
+| Tool Search | `agentic-os/__tests__/tool-search.test.mjs` exits zero; app and Worker readiness tests confirm metadata-only initial exposure, exact append-only loading, top-level programmatic preloading, sanitized unconfigured state, and unverified provider context reduction. Real gateway execution remains gated by focused `agentic-graph` proof. |
+| Programmatic Tool Calling | `agentic-os/__tests__/programmatic-tool-calling.test.mjs` exits zero; affected app and Worker tests confirm sanitized unconfigured readiness, and live hosted execution remains gated until a downstream adapter returns exact capability and isolation evidence. |
 | Computing-flow | `npm -C "$AGENTIC_GRAPH_ROOT/canvas" run test:ci:unit -- chat.responseContract.prompt.agenticOsComputingFlowKtvShape` exits 0 and `/computing-flow` remains projection-only. |
 | Learning loop and Skill Evolution | Focused docs routing covers memory, experience, skill, identity, and `agent.learning`; `npm run skill-evolution:check` proves only the model-free ACOS spec and fail-closed client transport for singular invocation, resumable operations, isolated validation, strict metrics, candidate roles, complete snapshots, dependency/import clean-room checks, and safety flags. Runtime readiness requires exact integrated agentic-graph test citations. |
 | Stateful orchestration | Focused docs route check reports `orchestration route consistency ok`; implementation proof remains gated until a touched `agentic-graph` owner exposes typed graph, checkpoint, review, and trace outputs. |

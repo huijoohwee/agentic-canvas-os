@@ -11,7 +11,7 @@ authority: "explicitly approved OpenAI Responses proof for composed agent delega
 runtime_scope: "Node-only proof adapter and harness; default Worker wiring is unchanged"
 runtime_claim: "one approved command can issue at most three provider requests and records only redacted returned evidence"
 runtime_owner: "../agent-api/src/openai-responses-agent-adapter.js; ../agent-api/src/live-agent-provider-proof.js"
-runtime_proof: "../__tests__/openai-agent-live-proof.test.mjs; RUNTIME-PROOF.md"
+runtime_proof: "agentic-os/__tests__/openai-agent-live-proof.test.mjs; RUNTIME-PROOF.md"
 external_pattern_source: "https://developers.openai.com/api/reference/resources/responses/methods/create; https://developers.openai.com/api/docs/guides/conversation-state; https://openai.github.io/openai-agents-js/guides/multi-agent/"
 external_source_policy: "concept reference only; forbid copied code, APIs, examples, prompts, schemas, tests, fixtures, or prose"
 publish_policy: "Dev-only; no Prod mirror or Cloudflare action"
@@ -60,4 +60,4 @@ Provider-returned usage is evidence for this bounded run only. It does not estab
 
 ## VCC
 
-Run `npm run agent-live-provider:check` before the paid command. Require five offline tests to pass, exactly three attempted and completed live calls, specialist-manager-specialist execution order, manager ownership after delegation, specialist ownership after handoff, hashed previous-response linkage, effective `all_turns` on the continued specialist turn, complete returned usage, no secret or raw response id in output, and no Prod mirror or Cloudflare action.
+Run `agentic-os/__tests__/openai-agent-live-proof.test.mjs` before the paid command. Require five offline tests to pass, exactly three attempted and completed live calls, specialist-manager-specialist execution order, manager ownership after delegation, specialist ownership after handoff, hashed previous-response linkage, effective `all_turns` on the continued specialist turn, complete returned usage, no secret or raw response id in output, and no Prod mirror or Cloudflare action.

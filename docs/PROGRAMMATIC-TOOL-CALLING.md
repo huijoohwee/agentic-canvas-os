@@ -11,7 +11,7 @@ authority: "bounded hosted-program orchestration policy for Agentic Canvas OS"
 runtime_scope: "provider-neutral hosted JavaScript controller and client-owned tool gateway boundary"
 runtime_claim: "local controller is runtime-ready; live hosted-sandbox execution and context isolation remain unverified until a downstream adapter attests them"
 runtime_owner: "../agent-api/src/programmatic-tool-calling.js"
-runtime_proof: "../__tests__/programmatic-tool-calling.test.mjs"
+runtime_proof: "agentic-os/__tests__/programmatic-tool-calling.test.mjs"
 external_pattern_source: "https://developers.openai.com/api/docs/guides/tools-programmatic-tool-calling"
 external_source_policy: "concept reference only; forbid copied code, examples, prompts, schemas, fixtures, tests, or prose"
 publish_policy: "Dev-only until explicit operator approval"
@@ -77,4 +77,4 @@ Every hosted turn must report `model`, `prompt_tokens`, `completion_tokens`, `ca
 - Given an unconfigured Worker, when `/api/ready` is read, then the contract is visible as ready while execution and provider context isolation remain explicitly unverified.
 - Given a task-shape packet, when route selection runs, then only predictable multi-call structured reductions select programmatic execution; all authorization, semantic, citation, native-artifact, or single-call cases stay direct.
 
-VCC: run `npm run programmatic-tool-calling:check` and the affected app and Worker tests; require zero failures, no generated code in returned results, no Prod mirror mutation, and no Cloudflare action.
+VCC: run `agentic-os/__tests__/programmatic-tool-calling.test.mjs` and the affected app and Worker tests; require zero failures, no generated code in returned results, no Prod mirror mutation, and no Cloudflare action.

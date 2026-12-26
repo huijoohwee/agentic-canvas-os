@@ -22,9 +22,9 @@ runtime_owner:
   - "../worker/index.js"
 runtime_proof:
   - "../__tests__/agent-swarm.test.mjs"
-  - "../__tests__/durable-agent-state.test.mjs"
-  - "../__tests__/agent-api-app.test.mjs"
-  - "../__tests__/cloudflare-worker.test.mjs"
+  - "agentic-os/__tests__/durable-agent-state.test.mjs"
+  - "agentic-os/__tests__/agent-api-app.test.mjs"
+  - "agentic-os/__tests__/cloudflare-worker.test.mjs"
 publish_policy: "Dev-only until explicit operator approval"
 external_pattern_sources:
   - "https://www.kimi.com/help/agent/agent-swarm"

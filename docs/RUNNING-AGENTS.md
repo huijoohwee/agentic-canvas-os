@@ -11,7 +11,7 @@ authority: "bounded application-turn lifecycle for Agentic Canvas OS"
 runtime_scope: "provider-neutral agent loop, continuation policy, pause and resume, and same-loop streaming"
 runtime_claim: "the controller and durable paused-turn recovery are runtime-ready in Dev; previous-response continuation, handoff, and final settlement have bounded live proof while pause recovery remains offline-only"
 runtime_owner: "../agent-api/src/running-agents.js; ../agent-api/src/running-agent-contract.js; ../agent-api/src/durable-object-state-store.js; ../worker/agent-state.js"
-runtime_proof: "../__tests__/running-agents.test.mjs; ../__tests__/durable-agent-state.test.mjs"
+runtime_proof: "../__tests__/running-agents.test.mjs; agentic-os/__tests__/durable-agent-state.test.mjs"
 external_pattern_source: "https://developers.openai.com/api/docs/guides/agents/running-agents; https://developers.openai.com/api/docs/guides/function-calling"
 external_source_policy: "concept reference only; forbid copied code, examples, prompts, schemas, event fixtures, tests, or prose"
 publish_policy: "Dev-only until explicit operator approval"
@@ -117,4 +117,4 @@ Readiness exposes bounds, counters, strategy names, loop owner, same-loop stream
 - Given duplicate run identity, active concurrency, step overflow, event overflow, abort, timeout, malformed adapter output, or missing configuration, when the controller evaluates the turn, then it fails closed with bounded and honest evidence.
 - Given an unconfigured Worker, when readiness is read, then contract, policy, bounds, and counters remain visible while configuration and provider execution remain false or unverified.
 
-VCC: run `npm run running-agents:check`, `npm run durable-agent-state:check`, plus the affected app and Worker tests; require zero failures, exact strategy isolation, incremental settlement, same-turn and cross-isolate resume, atomic claim settlement, bounded costs and events, no copied artifacts, no paid call, no Prod mirror mutation, and no Cloudflare action.
+VCC: run `npm run running-agents:check`, `agentic-os/__tests__/durable-agent-state.test.mjs`, plus the affected app and Worker tests; require zero failures, exact strategy isolation, incremental settlement, same-turn and cross-isolate resume, atomic claim settlement, bounded costs and events, no copied artifacts, no paid call, no Prod mirror mutation, and no Cloudflare action.

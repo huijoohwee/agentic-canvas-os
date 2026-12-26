@@ -11,7 +11,7 @@ authority: "provider-neutral agent definition registry for Agentic Canvas OS"
 runtime_scope: "model and instruction ownership plus reference-only tools, guardrails, MCP servers, handoffs, and structured output"
 runtime_claim: "local registry behavior is runtime-ready in Dev and one source-backed proof definition completed bounded live execution; the default Worker still registers no agents"
 runtime_owner: "../agent-api/src/agent-definitions.js"
-runtime_proof: "../__tests__/agent-definitions.test.mjs"
+runtime_proof: "agentic-os/__tests__/agent-definitions.test.mjs"
 external_pattern_source: "https://developers.openai.com/api/docs/guides/agents/define-agents"
 external_source_policy: "concept reference only; forbid copied code, examples, prompts, schemas, fixtures, tests, or prose"
 publish_policy: "Dev-only until explicit operator approval"
@@ -98,4 +98,4 @@ All bounds are explicit positive integers at registry construction. Readiness ex
 - Given text or structured output, when validation runs, then only a bounded string or application-validator-approved JSON result becomes valid.
 - Given default Worker construction without every autonomous runtime gate, when readiness is read, then the contract and bounds are visible while definition configuration is false and provider execution remains `unverified`.
 
-VCC: run `npm run agent-definitions:check` plus the composition, app, and Worker tests; require zero failures, exact source verification, immutable packets, explicit revision fencing, reference-only capabilities, target verification, structured-output validation, bounded counters, no copied artifacts, no paid call, no Prod mirror mutation, and no Cloudflare action.
+VCC: run `agentic-os/__tests__/agent-definitions.test.mjs` plus the composition, app, and Worker tests; require zero failures, exact source verification, immutable packets, explicit revision fencing, reference-only capabilities, target verification, structured-output validation, bounded counters, no copied artifacts, no paid call, no Prod mirror mutation, and no Cloudflare action.

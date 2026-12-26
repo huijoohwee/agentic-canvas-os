@@ -155,7 +155,7 @@ bounded RAO task. The SVO object is the scoped target; outcome is the result che
 | Concern | Source owner and validation boundary |
 |---|---|
 | Repository lifecycle | Pinned `agentic-os` start/release workflows and `npm run evals`; application docs never replace its controller |
-| Deferred tools | `agent-api/src/tool-search.js`; `npm run tool-search:check` proves its bounded application contract |
+| Deferred tools | `agent-api/src/tool-search.js`; `agentic-os/__tests__/tool-search.test.mjs` proves its bounded application contract |
 | Commerce admission | `agent-api/src/commerce-admission-contract.js` provides the interface consumed by Commerce `src/core/acos-admission.ts`; use the shared source lock |
 | Canvas and Graph release | `agentic-graph` browser sources and release workflow; generated `huijoohwee` artifacts are consumers |
 | Commerce paid loop | `agentic-commerce-os/scripts/checks/browser.ts`; source/unit checks do not replace sandbox runtime proof |

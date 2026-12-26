@@ -11,7 +11,7 @@ authority: "provider-neutral facade for incremental Agentic Canvas OS agent work
 runtime_scope: "single-agent execution, tool-bearing agent execution, and explicit specialist workflow delegation"
 runtime_claim: "the local facade is runtime-ready in Dev with offline single-agent, Function Calling, and specialist orchestration proof; default Worker execution remains unconfigured"
 runtime_owner: "../agent-api/src/progressive-agents.js"
-runtime_proof: "../__tests__/progressive-agents.test.mjs"
+runtime_proof: "agentic-os/__tests__/progressive-agents.test.mjs"
 external_pattern_source: "https://developers.openai.com/api/docs/guides/agents/quickstart"
 external_source_policy: "concept reference only; forbid copied code, APIs, examples, prompts, schemas, fixtures, tests, dependencies, or prose"
 publish_policy: "Dev-only until explicit operator approval"
@@ -91,7 +91,7 @@ false and provider execution `unverified`.
 - Missing owners, extra run fields, stale definitions, model mismatch, tool denial, invalid output, and workflow ownership conflicts fail closed.
 - Readiness is sanitized, no external SDK dependency is added, and no offline fixture is promoted to provider proof.
 
-VCC: run `npm run progressive-agents:check`, the affected composition,
+VCC: run `agentic-os/__tests__/progressive-agents.test.mjs`, the affected composition,
 Function Calling, orchestration, app, and Worker tests, plus
 `npm run docs:check`; require zero failures, exact source and revision evidence,
 one real local Function Calling gateway invocation, explicit final-answer

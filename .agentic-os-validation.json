@@ -152,7 +152,8 @@
       "inputs": [
         "src/",
         "worker/",
-        "__tests__/collab-room.test.mjs"
+        "scripts/",
+        "__tests__/collaboration-gate.test.mjs"
       ],
       "requires": [],
       "reuse": "never",

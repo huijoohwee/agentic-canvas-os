@@ -11,7 +11,7 @@ authority: "provider-neutral model and transport selection for Agentic Canvas OS
 runtime_scope: "provider registration, model defaults, feature matching, transport strategy, and sanitized environment readiness"
 runtime_claim: "local resolution is runtime-ready in Dev and one explicit model and transport completed bounded live execution; the default Worker adapter remains unconfigured"
 runtime_owner: "../agent-api/src/model-providers.js"
-runtime_proof: "../__tests__/model-providers.test.mjs"
+runtime_proof: "agentic-os/__tests__/model-providers.test.mjs"
 external_pattern_source: "https://developers.openai.com/api/docs/guides/agents/models"
 external_source_policy: "concept reference only; forbid copied code, examples, prompts, schemas, fixtures, tests, or prose"
 publish_policy: "Dev-only until explicit operator approval"
@@ -137,4 +137,4 @@ Local readiness proves configuration and selection only. It does not establish p
 - Given environment configuration, every neutral field is explicit, unsafe endpoints fail, provider-specific aliases do not configure the runtime, and secret values never enter returned metadata.
 - Given Agent Definition preparation, its `providerId` and `modelId` can be passed directly into resolution without duplicating protocol or transport ownership.
 
-VCC: run `npm run model-providers:check` plus the affected Agent Definitions, app, and Worker tests; require zero failures, exact precedence, revision fencing, feature and transport matching, sanitized readiness, no copied artifacts, no paid provider call, no Prod mirror mutation, and no Cloudflare action.
+VCC: run `agentic-os/__tests__/model-providers.test.mjs` plus the affected Agent Definitions, app, and Worker tests; require zero failures, exact precedence, revision fencing, feature and transport matching, sanitized readiness, no copied artifacts, no paid provider call, no Prod mirror mutation, and no Cloudflare action.

@@ -22,9 +22,9 @@ runtime_owners:
   review: "operator or application-owned review system"
 proof:
   - "__tests__/agent-toolkit.test.mjs"
-  - "__tests__/durable-agent-state.test.mjs"
-  - "__tests__/agent-api-app.test.mjs"
-  - "__tests__/cloudflare-worker.test.mjs"
+  - "agentic-os/__tests__/durable-agent-state.test.mjs"
+  - "agentic-os/__tests__/agent-api-app.test.mjs"
+  - "agentic-os/__tests__/cloudflare-worker.test.mjs"
 concept_sources:
   - "https://github.com/NVIDIA/NeMo-Agent-Toolkit"
   - "https://docs.nvidia.com/nemo/agent-toolkit/latest/"

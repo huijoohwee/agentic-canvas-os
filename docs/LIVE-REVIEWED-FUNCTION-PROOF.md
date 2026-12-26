@@ -11,7 +11,7 @@ authority: "accepted Dev evidence for one reviewed OpenAI Responses function cal
 runtime_scope: "route-free Agentic Canvas OS and agentic-graph Dev Workers only"
 runtime_claim: "one approved logical provider run completed in two Responses requests with one signed review, one applied native receipt, and one persisted run-note revision"
 runtime_owner: "../scripts/live-function-run-note-proof.mjs; ../worker/index.js"
-runtime_proof: "../__tests__/live-function-run-note-proof.test.mjs; ../__tests__/cloudflare-worker.test.mjs; FUNCTION-CALLING.md; RUNTIME-PROOF.md"
+runtime_proof: "../__tests__/live-function-run-note-proof.test.mjs; agentic-os/__tests__/cloudflare-worker.test.mjs; FUNCTION-CALLING.md; RUNTIME-PROOF.md"
 external_pattern_source: "https://developers.openai.com/api/docs/guides/function-calling; https://developers.cloudflare.com/workers/runtime-apis/bindings/service-bindings/"
 external_source_policy: "concept reference only; forbid copied code, examples, prompts, schemas, fixtures, tests, or prose"
 publish_policy: "Dev evidence only; Prod, Pages, and custom-domain deployment remain forbidden without separate approval"

@@ -433,13 +433,8 @@ npm run check
 npm run cache-context:check
 npm run reasoning-continuity:check
 npm run function-gateway:check
-npm run guardrails-human-review:check
 npm run autonomous-runtime:check
-npm run programmatic-tool-calling:check
-npm run tool-search:check
-npm run model-providers:check
 npm run agent-runtime-composition:check
-npm run agent-live-provider:check
 npm run instruction-audit:check
 npm run instruction-quality:check
 npm run dev

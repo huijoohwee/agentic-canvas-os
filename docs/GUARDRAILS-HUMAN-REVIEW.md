@@ -11,7 +11,7 @@ authority: "provider-neutral automatic validation and human-review state for Age
 runtime_scope: "input, output, and tool guardrails plus sensitive-action approval interruptions"
 runtime_claim: "blocking checks, signed reviewer evidence, atomic durable review state, and restart-safe paused-turn recovery are executable in Dev; provider execution and deployment remain unverified"
 runtime_owner: "../agent-api/src/guardrails-human-review.js; ../agent-api/src/durable-object-state-store.js; ../worker/agent-state.js"
-runtime_proof: "../__tests__/guardrails-human-review.test.mjs; ../__tests__/durable-agent-state.test.mjs; ../__tests__/openai-function-gateway.test.mjs"
+runtime_proof: "agentic-os/__tests__/guardrails-human-review.test.mjs; agentic-os/__tests__/durable-agent-state.test.mjs; agentic-os/__tests__/openai-function-gateway.test.mjs"
 external_pattern_source: "https://developers.openai.com/api/docs/guides/agents/guardrails-approvals"
 external_source_policy: "concept reference only; forbid copied code, examples, prompts, schemas, fixtures, tests, or prose"
 publish_policy: "Dev-only until explicit operator approval"
@@ -126,4 +126,4 @@ An adapter requesting review returns the runtime's paused packet directly to Run
 - Given a Function Calling review pause, when a fresh manager claims the exact per-run checkpoint, then the gateway resolves the stored review, persists execution authorization and a stable idempotency key before the call, and the provider continues from the stored response without replay.
 - Given replay, expiry, identity drift, missing evaluator, malformed state, unknown fields, or capacity breach, when the controller runs, then it fails closed without model, tool, mutation, payment, Prod, or Cloudflare action.
 
-VCC: run `npm run guardrails-human-review:check`, `npm run function-gateway:check`, `npm run agent-runtime-composition:check`, and the app and Worker readiness tests; require automatic and tool-adjacent checks, signed reviewer identity, atomic single consumption, cross-isolate paused-turn and Function Calling recovery, pre-side-effect receipt fencing, one reviewed concrete gateway call, replay and expiry rejection, sanitized readiness, zero paid calls, no Prod mirror mutation, and no Cloudflare action.
+VCC: run `agentic-os/__tests__/guardrails-human-review.test.mjs` and `agentic-os/__tests__/durable-agent-state.test.mjs`, `npm run function-gateway:check`, `npm run agent-runtime-composition:check`, and the app and Worker readiness tests; require automatic and tool-adjacent checks, signed reviewer identity, atomic single consumption, cross-isolate paused-turn and Function Calling recovery, pre-side-effect receipt fencing, one reviewed concrete gateway call, replay and expiry rejection, sanitized readiness, zero paid calls, no Prod mirror mutation, and no Cloudflare action.

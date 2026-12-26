@@ -11,7 +11,7 @@ authority: "session-scoped deferred tool-definition loading policy for Agentic C
 runtime_scope: "provider-neutral client and hosted search validation with exact catalog authorization"
 runtime_claim: "local deferred-loading controller is runtime-ready; live provider context reduction remains unverified"
 runtime_owner: "../agent-api/src/tool-search.js"
-runtime_proof: "../__tests__/tool-search.test.mjs"
+runtime_proof: "agentic-os/__tests__/tool-search.test.mjs"
 external_pattern_source: "https://developers.openai.com/api/docs/guides/tools-tool-search"
 external_source_policy: "concept reference only; forbid copied code, examples, prompts, schemas, fixtures, tests, or prose"
 publish_policy: "Dev-only until explicit operator approval"
@@ -85,4 +85,4 @@ reduction.
 - Given a programmatic caller, when it attempts search before a top-level load, then no adapter runs; after a model-owned search loads an eligible tool, normal programmatic caller policy applies.
 - Given absent capabilities, missing adapter, namespace overflow, duplicate event, invalid result, timeout, or closed session, when the controller evaluates the request, then it fails closed inside configured bounds.
 
-VCC: run `npm run tool-search:check` and the affected app and Worker tests; require zero failures, immutable initial context, no unselected schema disclosure, no Prod mirror mutation, and no Cloudflare action.
+VCC: run `agentic-os/__tests__/tool-search.test.mjs` and the affected app and Worker tests; require zero failures, immutable initial context, no unselected schema disclosure, no Prod mirror mutation, and no Cloudflare action.

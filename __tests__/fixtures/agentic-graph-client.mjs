@@ -114,17 +114,17 @@ function response(body, sessionId = "") {
   };
 }
 
-// Mirrors the upstream agentic-os test verifier: trusted zero-cost evidence scoped to each call.
+// Tests call in-process fakes, so no provider plan or account allowance applies.
 export async function verifyTestZeroCost(scope) {
   return {
     schema: "agentic-os/verified-effect-cost-evidence/v1",
     status: "verified-zero-cost",
-    mode: "free-fail-closed",
+    mode: "non-billable",
     provider: scope.provider,
     scopeDigest: scope.scopeDigest,
-    billingPlan: "free",
+    billingPlan: "none",
     providerHardCapUsd: null,
-    quotaExhaustion: "deny",
+    quotaExhaustion: "not-applicable",
     paidPlanActive: false,
     addOnsActive: false,
     overagesEnabled: false,

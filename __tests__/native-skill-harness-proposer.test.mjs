@@ -24,26 +24,10 @@ import {
   createValidAgentDefinition,
   createValidGapSignal,
 } from "./lib/native-skill-harness-fakes.mjs";
+import { verifyTestZeroCost } from "./fixtures/agentic-graph-client.mjs";
 import { createAgentDefinitionRegistry } from "../agent-api/src/agent-definitions.js";
 
 const PROPERTY_SEED = 20260817;
-const testCostVerifier = async (scope) => ({
-  schema: "agentic-os/verified-effect-cost-evidence/v1",
-  status: "verified-zero-cost",
-  provider: scope.provider,
-  mode: "provider-hard-cap",
-  billingPlan: "free",
-  providerHardCapUsd: 0,
-  quotaExhaustion: "not-applicable",
-  paidPlanActive: false,
-  addOnsActive: false,
-  overagesEnabled: false,
-  autoUpgradeEnabled: false,
-  evidenceDigest: "b".repeat(64),
-  scopeDigest: scope.scopeDigest,
-  verifiedAt: scope.observedAt,
-  expiresAt: new Date(Date.parse(scope.observedAt) + 60_000).toISOString(),
-});
 
 function createRegistry() {
   return createAgentDefinitionRegistry({
@@ -69,7 +53,7 @@ function createHarness({ markers = ["valid"], costThrows = false, gapSignal = cr
     draftStore,
     proposeCandidate: adapter.proposeCandidate,
     providerId: "test-provider",
-    verifyProviderCostEvidence: testCostVerifier,
+    verifyProviderCostEvidence: verifyTestZeroCost,
     emitCostLog: costObserver.emit,
     emitTrace: traceObserver.emit,
     now: () => clock,
@@ -292,7 +276,7 @@ test("a malformed candidate is retried within the bound and the bound stop is ob
     draftStore,
     proposeCandidate: adapter.proposeCandidate,
     providerId: "test-provider",
-    verifyProviderCostEvidence: testCostVerifier,
+    verifyProviderCostEvidence: verifyTestZeroCost,
     emitTrace: traceObserver.emit,
     circuitBreakerConsecutiveNoCandidate: 6,
   });
@@ -433,7 +417,7 @@ test("Property 7: Result and cost log field exactness", async () => {
           draftStore,
           emitCostLog: costObserver.emit,
           providerId: "test-provider",
-          verifyProviderCostEvidence: testCostVerifier,
+          verifyProviderCostEvidence: verifyTestZeroCost,
           proposeCandidate: async () => ({
             agent_definition: createValidAgentDefinition({ id: `variant-${usageVariant}`, revision: `variant-${usageVariant}-v1` }),
             rationale: `usage-${usageVariant}`,

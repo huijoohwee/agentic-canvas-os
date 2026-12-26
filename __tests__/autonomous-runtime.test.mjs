@@ -7,29 +7,13 @@ import { resolveAutonomousRuntimeEnvironment } from "../agent-api/src/autonomous
 import { resolveModelProviderEnvironment } from "../agent-api/src/model-config.js";
 import { resolveOpenAiResponsesAgentConfig } from "../agent-api/src/openai-responses-agent-adapter.js";
 import { handleCloudflareRequest } from "../worker/index.js";
+import { verifyTestZeroCost } from "./fixtures/agentic-graph-client.mjs";
 
 const SOURCE = JSON.stringify({
   name: "Operator Runtime Agent",
   instructions: [{ name: "purpose", content: "Return one bounded answer for the authenticated caller." }],
 });
 const SOURCE_DIGEST = createHash("sha256").update(SOURCE).digest("hex");
-const verifyProviderCostEvidence = async (scope) => ({
-  schema: "agentic-os/verified-effect-cost-evidence/v1",
-  status: "verified-zero-cost",
-  provider: scope.provider,
-  mode: "provider-hard-cap",
-  billingPlan: "free",
-  providerHardCapUsd: 0,
-  quotaExhaustion: "not-applicable",
-  paidPlanActive: false,
-  addOnsActive: false,
-  overagesEnabled: false,
-  autoUpgradeEnabled: false,
-  evidenceDigest: "b".repeat(64),
-  scopeDigest: scope.scopeDigest,
-  verifiedAt: scope.observedAt,
-  expiresAt: new Date(Date.parse(scope.observedAt) + 60_000).toISOString(),
-});
 
 function runtimeEnv(overrides = {}) {
   return {
@@ -103,7 +87,7 @@ test("keeps the autonomous runtime disabled until every operator gate aligns", (
     const config = resolveAutonomousRuntimeEnvironment(env, {
       modelProviderEnvironment: resolveModelProviderEnvironment(env),
       openAiAgentConfig: resolveOpenAiResponsesAgentConfig(env),
-      verifyProviderCostEvidence,
+      verifyProviderCostEvidence: verifyTestZeroCost,
     });
     assert.equal(config.ready, false);
     assert.ok(config.issues.includes(issue));
@@ -113,7 +97,7 @@ test("keeps the autonomous runtime disabled until every operator gate aligns", (
 
 test("wires one source-verified definition through the authenticated composed agent route", async () => {
   const calls = [];
-  const app = createAgentApiApp({ env: runtimeEnv(), fetchImpl: providerTransport(calls), verifyProviderCostEvidence });
+  const app = createAgentApiApp({ env: runtimeEnv(), fetchImpl: providerTransport(calls), verifyProviderCostEvidence: verifyTestZeroCost });
   const readiness = app.readiness();
   assert.equal(readiness.autonomousRuntime.configured, true);
   assert.equal(readiness.autonomousRuntime.enabled, true);
@@ -165,7 +149,7 @@ test("returns 501 without spending when the autonomous route is not explicitly a
   const app = createAgentApiApp({
     env: runtimeEnv({ AGENT_RUNTIME_SPEND_APPROVED: "false" }),
     fetchImpl: providerTransport(calls),
-    verifyProviderCostEvidence,
+    verifyProviderCostEvidence: verifyTestZeroCost,
   });
   const headers = await session(app);
   const result = await app.agentRuntimeRun({

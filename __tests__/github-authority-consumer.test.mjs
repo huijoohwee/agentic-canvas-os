@@ -65,14 +65,14 @@ const transitionFixture = () => {
     forbiddenEffects: RETAINED_EFFECTS,
     parametersDigest: hex('6'),
   }
-  // Mirrors upstream createTestEffectPlan: scoped free-fail-closed zero-cost evidence.
+  // The fixture plan is never executed, so no provider plan or account allowance applies.
   const plan = createEffectPlan({ ...planInput, costEvidence: {
     schema: 'agentic-os/effect-cost-evidence/v1',
-    mode: 'free-fail-closed',
+    mode: 'non-billable',
     provider: 'fixture-provider',
-    billingPlan: 'free',
+    billingPlan: 'none',
     providerHardCapUsd: null,
-    quotaExhaustion: 'deny',
+    quotaExhaustion: 'not-applicable',
     paidPlanActive: false,
     addOnsActive: false,
     overagesEnabled: false,

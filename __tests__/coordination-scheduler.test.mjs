@@ -1,74 +1,33 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { buildCoordinationSchedule } from "../scripts/coordination-scheduler-contract.mjs";
+import { spawnSync } from "node:child_process";
+import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
+import * as owner from "agentic-os/planning/scheduler";
+import schema from "agentic-os/planning/scheduler-schema" with { type: "json" };
+import * as local from "../scripts/coordination-scheduler-contract.mjs";
 
-const digest = character => character.repeat(64);
-const task = (id, overrides = {}) => ({
-  id,
-  priority: 0,
-  dependencies: [],
-  declaredWriteSet: [`path:${id}.mjs`, `semantic:${id}`],
-  authorityState: "current",
-  findings: [],
-  ...overrides,
-});
-const input = tasks => ({ schema: "agentic-coordination-scheduler-input/v1", capacity: 2, tasks });
+const command = fileURLToPath(new URL("../scripts/coordination-scheduler.mjs", import.meta.url));
 
-test("schedules disjoint current claims in one bounded wave", () => {
-  const report = buildCoordinationSchedule(input([task("alpha"), task("beta")]));
-  assert.deepEqual(report.waves[0].taskIds, ["alpha", "beta"]);
-  assert.equal(report.summary.ready, 2);
-  assert.equal(report.mutation, false);
-  assert.match(report.reportDigest, /^[0-9a-f]{64}$/u);
+// Scheduling behaviour is tested by its owner, Agentic OS. These cases cover only the paths kept here.
+test("the coordination scheduler path forwards to its Agentic OS owner", () => {
+  assert.deepEqual({ ...local }, { ...owner });
+  assert.equal(schema.properties.schema.const, local.COORDINATION_SCHEDULER_REPORT_SCHEMA);
 });
 
-test("keeps a waiting successor non-writing without blocking a disjoint task", () => {
-  const report = buildCoordinationSchedule(input([
-    task("queued", { authorityState: "waiting-successor" }),
-    task("runnable"),
-  ]));
-  assert.deepEqual(report.ready.map(item => item.taskId), ["runnable"]);
-  assert.deepEqual(report.waiting.map(item => item.taskId), ["queued"]);
-});
-
-test("records proven disjoint global attention without blocking", () => {
-  const report = buildCoordinationSchedule(input([task("candidate", {
-    findings: [{
-      code: "foreign-attention-required",
-      blockScope: "global",
-      affectedWriteSet: ["path:foreign.mjs", "semantic:foreign"],
-      evidenceDigest: digest("a"),
-    }],
-  })]));
-  assert.equal(report.summary.ready, 1);
-  assert.equal(report.nonBlockingAttention.length, 1);
-});
-
-test("fails closed when global attention has no disjoint scope proof", () => {
-  const report = buildCoordinationSchedule(input([task("candidate", {
-    findings: [{ code: "unknown-owner", blockScope: "global", affectedWriteSet: null,
-      evidenceDigest: digest("b") }],
-  })]));
-  assert.equal(report.summary.blocked, 1);
-  assert.equal(report.blocked[0].reason, "admission-finding");
-});
-
-test("serializes overlapping candidates and respects dependencies", () => {
-  const shared = ["path:shared.mjs", "semantic:shared"];
-  const report = buildCoordinationSchedule(input([
-    task("first", { priority: 2, declaredWriteSet: shared }),
-    task("second", { priority: 1, declaredWriteSet: shared }),
-    task("child", { dependencies: ["first"] }),
-  ]));
-  assert.deepEqual(report.waves, [
-    { index: 0, taskIds: ["first"] },
-    { index: 1, taskIds: ["second", "child"] },
-  ]);
-});
-
-test("rejects cyclic task graphs before scheduling", () => {
-  assert.throws(() => buildCoordinationSchedule(input([
-    task("alpha", { dependencies: ["beta"] }),
-    task("beta", { dependencies: ["alpha"] }),
-  ])), /dependency cycle/u);
+test("the coordination scheduler command plans a wave and reports a usage error", t => {
+  const directory = mkdtempSync(join(tmpdir(), "coordination-"));
+  t.after(() => rmSync(directory, { recursive: true, force: true }));
+  const input = join(directory, "input.json");
+  writeFileSync(input, JSON.stringify({ schema: local.COORDINATION_SCHEDULER_INPUT_SCHEMA, capacity: 2, tasks: ["alpha", "beta"].map(id => ({
+    id, priority: 0, dependencies: [], declaredWriteSet: [`path:${id}.mjs`, `semantic:${id}`], authorityState: "current", findings: [],
+  })) }));
+  const planned = spawnSync(process.execPath, [command, "plan", `--input=${input}`, "--json"], { encoding: "utf8" });
+  assert.equal(planned.status, 0, planned.stderr);
+  assert.deepEqual(JSON.parse(planned.stdout).waves[0].taskIds, ["alpha", "beta"]);
+  const refused = spawnSync(process.execPath, [command, "run", "--json"], { encoding: "utf8" });
+  assert.equal(refused.status, 1);
+  assert.equal(JSON.parse(refused.stdout).ok, false);
 });

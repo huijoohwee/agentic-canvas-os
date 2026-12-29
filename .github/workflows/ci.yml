@@ -107,6 +107,8 @@ jobs:
           path: agentic-graph
           fetch-depth: 1
           persist-credentials: false
+      - name: Compare the readiness schema with its Graph owner
+        run: node scripts/check-readiness-schema-owner.mjs --graph=agentic-graph
       - run: npm ci --ignore-scripts --no-audit --no-fund
       - name: Stage read-only Agentic Base dependency access
         env:

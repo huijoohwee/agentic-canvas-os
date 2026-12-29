@@ -7,8 +7,8 @@ lang: "en-US"
 schema: "agentic-coordination-scheduler-report/v1"
 frontmatter_contract: "required"
 status: "runtime-ready"
-runtime_owner: "../scripts/coordination-scheduler.mjs"
-runtime_proof: "../__tests__/coordination-scheduler.test.mjs"
+runtime_owner: "agentic-os/planning/scheduler"
+runtime_proof: "agentic-os/__tests__/coordination-scheduler.test.mjs"
 ---
 
 # Coordination Scheduler
@@ -17,6 +17,10 @@ runtime_proof: "../__tests__/coordination-scheduler.test.mjs"
 independent work into bounded deterministic waves. It is a read-only planner:
 it never creates a claim, grants authority, runs a command, edits a lease,
 touches a worktree, closes a pull request, merges, publishes, or deploys.
+
+Agentic OS owns the scheduler, its report schema
+(`agentic-os/planning/scheduler-schema`) and its tests. The files under
+`scripts/` here only forward existing callers to the pinned package.
 
 Each task supplies its exact declared write set, dependency ids, priority,
 cloud authority state, and typed findings. Only `current` authority can be

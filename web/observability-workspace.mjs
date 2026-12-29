@@ -63,17 +63,38 @@ export function resolveObservabilityWorkspace(root, { env = process.env, gitText
       VITE_OBSERVABILITY_WORKSPACE_MANIFEST: manifestPath } };
 }
 
+/** Read-only readiness of each allowlisted repository. Reports ids and revisions, never host paths. */
+export function inspectObservabilityWorkspace(workspace, { gitText = git } = {}) {
+  const repositories = workspace.manifest.repositories.map(({ id, label, path: relative }) => {
+    const root = path.resolve(workspace.workspaceRoot, relative);
+    if (!fs.existsSync(root) || !fs.statSync(root).isDirectory()) return { id, label, state: 'missing', revision: null };
+    try {
+      if (fs.realpathSync(gitText(root, ['rev-parse', '--show-toplevel'])) !== fs.realpathSync(root)) return { id, label, state: 'not-a-repository', revision: null };
+      const revision = gitText(root, ['rev-parse', 'HEAD']);
+      if (!/^[a-f0-9]{40}$/.test(revision)) return { id, label, state: 'not-a-repository', revision: null };
+      const dirty = Boolean(gitText(root, ['status', '--porcelain', '--untracked-files=normal']));
+      return { id, label, state: dirty ? 'dirty' : 'clean', revision };
+    } catch { return { id, label, state: 'not-a-repository', revision: null }; }
+  });
+  return { schema: 'agentic-canvas-os/observability-preflight/v1', authority: false, title: workspace.manifest.title,
+    workspaceManifestDigest: workspace.workspaceManifestDigest,
+    graph: { sourceRevision: workspace.sourceRevision, sourceDirty: workspace.sourceDirty, buildRevision: workspace.buildRevision,
+      matchesBuildRevision: workspace.buildRevision ? workspace.buildRevision === workspace.sourceRevision : null },
+    canServe: repositories.every(row => row.state !== 'missing'), repositories };
+}
+
 export function observabilityDevPlan(workspace, args = []) {
-  let host = '127.0.0.1', port = Number(workspace.env.PORT || 5175);
+  let host = '127.0.0.1', port = Number(workspace.env.PORT || 5175), check = false;
   for (let index = 0; index < args.length; index++) {
+    if (args[index] === '--check') { check = true; continue; }
     const match = /^(--host|--port)(?:=(.*))?$/.exec(args[index]);
-    if (!match) fail('only --host and --port are supported');
+    if (!match) fail('only --host, --port and --check are supported');
     const value = match[2] ?? args[++index];
     if (match[1] === '--host') host = value; else port = Number(value);
   }
   if (!['127.0.0.1', 'localhost', '::1'].includes(host) || !Number.isInteger(port) || port < 1024 || port > 65535)
     fail('expected a loopback host and port 1024..65535');
-  return { command: process.execPath,
+  return { check, command: process.execPath,
     args: [path.join(workspace.root, 'scripts/observability-dev-server.mjs'), GRAPH_CONFIG, host, String(port)],
     cwd: path.join(workspace.graphRoot, 'canvas'), env: workspace.env,
     url: `http://${host === '::1' ? '[::1]' : host}:${port}/${GRAPH_ENTRY}` };

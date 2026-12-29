@@ -68,3 +68,19 @@ test('native build rejects a Graph source revision outside the exact workspace p
   await assert.rejects(buildWeb(f.root, { resolveWorkspace: () => f.workspace, run: (...args) => calls.push(args) }), /pinned build revision/);
   assert.equal(calls.length, 0);
 });
+
+test('external entry assets and a changed public allowlist are refused', t => {
+  const f = fixture(t);
+  const put = (name, bytes) => {
+    fs.writeFileSync(path.join(f.build, name), bytes);
+    f.manifest.outputs = [...f.manifest.outputs.filter(row => row.path !== name), { path: name, bytes: Buffer.byteLength(bytes), sha256: sha256(bytes) }];
+    f.save();
+  };
+  f.workspace.manifest = { schema: 's', title: 'T', readOnly: true, repositories: [{ id: 'agentic-graph', label: 'Graph', path: 'graph' }] };
+  put('observability-workspace.json', JSON.stringify({ ...f.workspace.manifest, repositories: [{ id: 'agentic-graph', label: 'Graph' }] }));
+  assert.equal(consumeGraphObservabilityBuild(f.root, f.workspace, f.build).reused, false);
+  put('observability-workspace.json', JSON.stringify(f.workspace.manifest));
+  assert.throws(() => consumeGraphObservabilityBuild(f.root, f.workspace, f.build), /differs from the allowlist/);
+  put(GRAPH_ENTRY, '<html><link rel="stylesheet" href="https://example.com/a.css"></html>');
+  assert.throws(() => consumeGraphObservabilityBuild(f.root, f.workspace, f.build), /external asset/);
+});

@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { EventEmitter } from 'node:events';
-import { WORKSPACE_SCHEMA, validateWorkspaceManifest, resolveObservabilityWorkspace, observabilityDevPlan, runObservabilityDev } from '../web/observability-workspace.mjs';
+import { WORKSPACE_SCHEMA, validateWorkspaceManifest, resolveObservabilityWorkspace, inspectObservabilityWorkspace, observabilityDevPlan, runObservabilityDev } from '../web/observability-workspace.mjs';
 const manifest = () => ({ schema: WORKSPACE_SCHEMA, title: 'Workspace', readOnly: true,
   repositories: [{ id: 'agentic-graph', label: 'Graph', path: 'agentic-graph', buildRevision: 'a'.repeat(40) }] });
 
@@ -58,4 +58,26 @@ test('foreground launcher propagates exit and removes only its own signal handle
   child.exitCode = 7; child.emit('exit', 7, null);
   assert.equal(await pending, 7); assert.equal(options.shell, false);
   assert.deepEqual(owner.listeners('SIGINT'), [foreign]); assert.equal(owner.listenerCount('SIGTERM'), 0);
+});
+
+test('preflight reports each allowlisted repository without host paths', t => {
+  const root = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'canvas-preflight-')));
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  for (const name of ['clean', 'dirty', 'plain']) fs.mkdirSync(path.join(root, name));
+  const rows = ['clean', 'dirty', 'plain', 'absent'].map(id => ({ id, label: id, path: id }));
+  const workspace = { manifest: { ...manifest(), repositories: rows }, workspaceRoot: root, workspaceManifestDigest: 'c'.repeat(64),
+    sourceRevision: 'a'.repeat(40), sourceDirty: false, buildRevision: 'b'.repeat(40), root, graphRoot: root, env: {} };
+  const gitText = (dir, args) => {
+    const name = path.basename(dir);
+    if (args.includes('--show-toplevel')) return name === 'plain' ? root : dir;
+    if (args[0] === 'rev-parse') return 'd'.repeat(40);
+    return name === 'dirty' ? ' M file' : '';
+  };
+  const report = inspectObservabilityWorkspace(workspace, { gitText });
+  assert.deepEqual(report.repositories.map(row => row.state), ['clean', 'dirty', 'not-a-repository', 'missing']);
+  assert.equal(report.canServe, false); assert.equal(report.authority, false);
+  assert.equal(report.graph.matchesBuildRevision, false);
+  assert.ok(!JSON.stringify(report).includes(root));
+  assert.equal(observabilityDevPlan(workspace, ['--check']).check, true);
+  assert.equal(observabilityDevPlan(workspace).check, false);
 });

@@ -80,7 +80,7 @@ admitted worktree. Set `AGENTIC_WORKSPACE_ROOT` for another explicit repository 
 `AGENTIC_GRAPH_ROOT` for an admitted Graph candidate containing the observability entry. The launcher
 uses Graph's native preflight and Vite configuration, binds loopback with a strict port, and reports
 the selected source identity. It never installs, fetches, replaces another server, or deploys.
-Use `npm run dev -- --port 5175` to choose an available port. Source selection reads existing evidence;
+Use `npm run dev -- --port 5175` to choose an available port. Use `npm run dev -- --check` to print each allowlisted repository's state and revision as JSON without starting the server. Source selection reads existing evidence;
 explicit indexing is bounded and model-free. Missing run, index or provenance remains unavailable.
 
 The shared UI contract reuses Graph's `AgentMissionOverview` / `AgentMissionDashboard` and the
@@ -94,7 +94,7 @@ One explicit index read covered 443 sources, 38,032 nodes and 38,073 edges; the 
 without a linked index clears the prior graph. Native TypeScript checks pass; mobile verification remains pending.
 
 `npm run web:build` invokes Graph's native build into `canvas/dist/observability`, then verifies
-source identity, configuration digest, asset paths, sizes and hashes before atomic staging.
+source identity, configuration digest, asset paths, sizes and hashes before atomic staging. It refuses an entry that loads an external asset and a published manifest that differs from the allowlist.
 The inherited bundle and asset budgets are checked by the native build and required CI.
 `npm run cloudflare:dev` remains the separate Worker API development command and also
 requires a passing static build; its authentication and upstream bindings are separate

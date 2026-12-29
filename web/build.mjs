@@ -4,6 +4,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
+import { isDeepStrictEqual } from 'node:util';
 import { GRAPH_CONFIG, GRAPH_ENTRY, resolveObservabilityWorkspace, safeRelativePath, sha256 } from './observability-workspace.mjs';
 
 const ROOT = fileURLToPath(new URL('../', import.meta.url));
@@ -40,6 +41,13 @@ export function consumeGraphObservabilityBuild(root, workspace, buildRoot) {
     names.add(row.path); files.set(row.path, bytes);
   }
   if (!files.has(GRAPH_ENTRY)) fail('native entry is missing');
+  const entry = files.get(GRAPH_ENTRY).toString('utf8');
+  if (/<(?:script|link|img|iframe)\b[^>]*\s(?:src|href)\s*=\s*["']?\s*(?:[a-z][a-z0-9+.-]*:|\/\/)/i.test(entry)) fail('native entry loads an external asset');
+  const published = files.get('observability-workspace.json');
+  if (published && workspace.manifest) {
+    const expected = { ...workspace.manifest, repositories: workspace.manifest.repositories.map(({ id, label }) => ({ id, label })) };
+    if (!isDeepStrictEqual(JSON.parse(published.toString('utf8')), expected)) fail('published workspace manifest differs from the allowlist');
+  }
   if (!fs.readFileSync(sourceManifest).equals(manifestBytes)) fail('native manifest changed during read');
   files.set(MANIFEST, manifestBytes);
   // Root routing is a byte-identical alias, not another document or renderer.

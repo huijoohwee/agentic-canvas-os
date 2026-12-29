@@ -27,7 +27,8 @@ const server = await preview({
     },
   }],
 });
-const url = 'http://127.0.0.1:' + server.httpServer.address().port + '/' + GRAPH_ENTRY;
+const origin = 'http://127.0.0.1:' + server.httpServer.address().port;
+const url = origin + '/' + GRAPH_ENTRY;
 let browser;
 try {
   browser = await chromium.launch();
@@ -35,6 +36,12 @@ try {
     const context = await browser.newContext({ ...profile, serviceWorkers: 'block' });
     try {
       const page = await context.newPage();
+      const external = [], errors = [];
+      page.on('request', request => {
+        const target = new URL(request.url());
+        if (/^https?:$/.test(target.protocol) && target.origin !== origin) external.push(target.origin);
+      });
+      page.on('pageerror', error => errors.push(error.message));
       const [manifest, document] = await Promise.all([
         page.waitForResponse(response => new URL(response.url()).pathname === manifestRoute),
         page.goto(url),
@@ -48,7 +55,19 @@ try {
         requiredTargets: ['observability-workspace', 'observability-repository-selection'],
         scrollIntoView: true, checkOverlayStylesheet: true,
       });
-      console.log(device + ' Canvas OS Observability pointer and overlay passed');
+      const main = page.getByRole('main', { name: 'Observability workspace' });
+      await main.getByRole('button', { name: 'Repository', exact: true }).click();
+      const choices = page.getByRole('menuitemradio');
+      await choices.nth(1).waitFor();
+      assert.deepEqual((await choices.allTextContents()).slice(1).map(text => text.trim()),
+        workspace.manifest.repositories.map(row => row.label), 'Repository choices differ from the allowlist');
+      await page.getByRole('menuitemradio', { name: workspace.manifest.repositories.find(row => row.id === 'agentic-graph').label, exact: true }).click();
+      await main.getByRole('region', { name: 'Exact-hash source context' }).waitFor();
+      const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+      assert.ok(overflow <= 0, `${device} Observability overflows horizontally by ${overflow}px`);
+      assert.deepEqual(external, [], 'Observability requested an external origin');
+      assert.deepEqual(errors, [], 'Observability raised a page error');
+      console.log(device + ' Canvas OS Observability pointer, overlay, selection and layout passed');
     } finally {
       await context.close();
     }

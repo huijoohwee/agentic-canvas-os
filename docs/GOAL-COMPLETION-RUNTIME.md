@@ -7,12 +7,12 @@ lang: "en-US"
 schema: "agentic-os-goal-completion-runtime/v1"
 frontmatter_contract: "required"
 status: "runtime-ready"
-owner: "scripts/goal-completion-runtime-contract.mjs"
+owner: "agentic-os/planning/goal"
 delivered_rung: "undocumented"
 runtime_readiness_policy: "fail-closed"
 runtime_scope: "one read-only advance decision over one declared goal and its recorded outcomes"
 runtime_claim: "deterministic planning and heuristic derivation; no dispatch, no mutation, no authority"
-runtime_proof: "__tests__/goal-completion-runtime.test.mjs"
+runtime_proof: "agentic-os/__tests__/goal-completion-runtime.test.mjs"
 publish_policy: "Dev-only; no protected integration, Production, or Cloudflare authority"
 invocation:
   action: "/goal.advance"
@@ -32,6 +32,8 @@ This runtime answers one question: given a goal, its units, and what happened on
 
 ## Ownership Boundary
 
+Agentic OS owns this runtime and its tests. The files under `scripts/` here only forward existing callers to the pinned package.
+
 This file adds a composition layer. It owns no capability another document already owns, and it introduces no second scheduler, ledger, or authority.
 
 | Concern | Owner | This runtime |
@@ -40,7 +42,7 @@ This file adds a composition layer. It owns no capability another document alrea
 | Unit state classification and canonical frontier order | `INTEGRATION-ORDER.md` | Consumes the same unit vocabulary |
 | Concurrent execution of ready work | `AGENT-SWARM.md` | Emits the ready set; dispatches nothing |
 | Waiting for a condition to become true | Pinned `agentic-os` runtime prompt | Emits `stalled`; owns no timer, sleep, retry, or lifecycle authority |
-| Digests, canonical JSON, write-set normalization | `scripts/product-contract-primitives.mjs` | Imports them; computes no digest of its own design |
+| Digests, canonical JSON, write-set normalization | `agentic-os/planning/scheduler` | Imports them; computes no digest of its own design |
 | Claims, integration, release | pinned `agentic-os` ADLC guideline/start/release owners | Reads nothing and grants nothing |
 
 ## Contract
@@ -76,7 +78,7 @@ Self-improvement is therefore auditable rather than opaque. Every applied weight
 
 ## Advance Decision
 
-`acos-goal-completion-receipt/v1` reports `state`, `continuable`, `progress`, `nextUnitIds`, `waves`, `blockedUnits`, `waitingUnits`, `nonBlockingAttention`, `appliedWeights`, and the joined `goalDigest`, `heuristicsDigest`, `scheduleDigest`, and `receiptDigest`.
+`acos-goal-completion-receipt/v1` reports `state`, `continuable`, `progress`, `nextUnitIds`, `waves`, `blockedUnits`, `waitingUnits`, `nextAction`, `nonBlockingAttention`, `appliedWeights`, and the joined `goalDigest`, `heuristicsDigest`, `scheduleDigest`, and `receiptDigest`.
 
 | State | Meaning |
 |---|---|
@@ -103,7 +105,7 @@ The command exits zero when the goal is `continuable` or `complete`, and one whe
 
 ## Proof
 
-`npm run goal-completion:check` runs `__tests__/goal-completion-runtime.test.mjs` and the docs contract.
+`npm run goal-completion:check` runs the forwarding test here and the docs contract. Agentic OS runs the behaviour tests listed below.
 
 Proven: neutral prior for unseen kinds, weight rise and fall with recorded results, retry penalty, zero floor, order-independent digests, learned reordering of the ready set, dependent blocking localization, terminal-dependency release, gate refusal and authorized admission, unknown-authorization rejection, wave serialization under overlap, stalled and blocked states, all-terminal completion, receipt determinism, frozen records, and fail-closed rejection of malformed goals and dependency cycles.
 

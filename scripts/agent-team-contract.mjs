@@ -75,6 +75,22 @@ const REQUIRED_DOCUMENTS = Object.freeze([
   "README.md",
 ]);
 
+// Agentic OS owns these four contracts; docs/ only points at them, so the boundary check reads the installed text.
+export const RUNTIME_OWNER_DOCUMENTS = Object.freeze([
+  "AGENT-DEFINITIONS.md",
+  "AGENT-ORCHESTRATION.md",
+  "PROGRESSIVE-AGENTS.md",
+  "AGENT-SWARM.md",
+]);
+
+export async function withRuntimeOwnerDocuments(documents) {
+  const owned = await Promise.all(RUNTIME_OWNER_DOCUMENTS.map(async (name) => [
+    name,
+    await readFile(fileURLToPath(import.meta.resolve(`agentic-os/agent-docs/${name}`)), "utf8"),
+  ]));
+  return new Map([...documents, ...owned]);
+}
+
 const RUNTIME_SOURCE_ROOTS = Object.freeze(["src", "agent-api", "worker", "web"]);
 const SOURCE_EXTENSIONS = new Set([".js", ".mjs", ".cjs", ".ts", ".tsx", ".jsx"]);
 const EXTERNAL_RUNTIME_PATTERN = /crewai/i;
@@ -503,7 +519,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === scriptPath) {
     readRuntimeSources(repositoryRoot),
   ]);
   const failures = [
-    ...validateAgentTeamContractDocuments(documents),
+    ...validateAgentTeamContractDocuments(await withRuntimeOwnerDocuments(documents)),
     ...validateAgentTeamCleanRoomSources({ packageText, lockfileText, modules }),
     ...validateAgentTeamDocumentLineBudgets(documents),
   ];

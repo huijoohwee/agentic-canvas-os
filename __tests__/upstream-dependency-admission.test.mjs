@@ -256,25 +256,15 @@ test("structurally invalid inputs fail before evaluation", () => {
   );
 });
 
-test("documentation binds the runtime to exact protected guideline provenance", async () => {
+test("documentation points at the owner and keeps only this application's route and deployment", async () => {
   const documentation = await readFile(
     new URL("../docs/UPSTREAM-DEPENDENCY-ADMISSION.md", import.meta.url),
     "utf8",
   );
-  assert.match(documentation, /\nstatus: "runtime-ready"\n/);
-  assert.match(documentation, /\nguideline_source_version: "1\.7\.0"\n/);
-  assert.match(documentation, /\nguideline_module_version: "1\.0\.0"\n/);
-  assert.match(
-    documentation,
-    /\nguideline_source_revision: "389c24aa0d292d292334ce020703b83c8ea55cb6"\n/,
-  );
-  assert.match(
-    documentation,
-    /\nguideline_module_digest: "08fc3a2e4525b4a39611167eba6ac11fe4895205d86b6d4005ea1ad17685dad7"\n/,
-  );
-  const [neutralCore, referenceAdapter] = documentation.split(
-    "## Agentic Canvas OS Reference Implementation",
-  );
-  assert.ok(referenceAdapter);
-  assert.doesNotMatch(neutralCore, /GitHub|Cloudflare|Agentic Canvas OS|agentic-graph|localhost/);
+  // Agentic OS tests the neutral contract and its guideline provenance next to the text it owns.
+  assert.match(documentation, /\nowner: "agentic-os"\n/);
+  assert.ok(documentation.includes("agentic-os/agent-docs/UPSTREAM-DEPENDENCY-ADMISSION.md"));
+  assert.doesNotMatch(documentation, /## Typed Input/);
+  assert.ok(documentation.includes("POST /api/upstream-dependency-admission/evaluate"));
+  assert.match(documentation, /\n## Dev Deployment\n/);
 });

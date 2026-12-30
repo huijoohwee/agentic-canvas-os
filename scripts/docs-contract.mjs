@@ -16,6 +16,7 @@ import { validateSkillEvolutionContractDocuments } from "./skill-evolution-contr
 import {
   validateAgentTeamContractDocuments,
   validateAgentTeamDocumentLineBudgets,
+  withRuntimeOwnerDocuments,
 } from "./agent-team-contract.mjs";
 import { validateRepositoryPackingContractDocuments } from "./repository-packing-contract.mjs";
 import { validateAlignmentAuditContractDocuments } from "./alignment-audit-contract.mjs";
@@ -173,7 +174,7 @@ export async function runDocsContract({
   failures.push(...validateGameModeInvocationContractDocuments(documents));
   failures.push(...validateVoiceStudioContractDocuments(documents));
   failures.push(...validateSkillEvolutionContractDocuments(documents));
-  failures.push(...validateAgentTeamContractDocuments(documents));
+  failures.push(...validateAgentTeamContractDocuments(await withRuntimeOwnerDocuments(documents)));
   failures.push(...validateAgentTeamDocumentLineBudgets(documents));
   failures.push(...validateRepositoryPackingContractDocuments(documents));
   failures.push(...validateAlignmentAuditContractDocuments(documents));

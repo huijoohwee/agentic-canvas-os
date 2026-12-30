@@ -6,9 +6,11 @@ import {
   AGENT_TEAM_BOUNDS,
   AGENT_TEAM_INVOCATION,
   AGENT_TEAM_MCP_TOOLS,
+  RUNTIME_OWNER_DOCUMENTS,
   validateAgentTeamCleanRoomSources,
   validateAgentTeamContractDocuments,
   validateAgentTeamDocumentLineBudgets,
+  withRuntimeOwnerDocuments,
 } from "../scripts/agent-team-contract.mjs";
 
 const documentNames = [
@@ -26,10 +28,11 @@ const documentNames = [
   "README.md",
 ];
 
-const repositoryDocuments = new Map(await Promise.all(documentNames.map(async (name) => [
+const authoredDocuments = new Map(await Promise.all(documentNames.map(async (name) => [
   name,
   await readFile(new URL(`../docs/${name}`, import.meta.url), "utf8"),
 ])));
+const repositoryDocuments = await withRuntimeOwnerDocuments(authoredDocuments);
 
 function withReplacement(name, before, after) {
   const documents = new Map(repositoryDocuments);
@@ -280,4 +283,15 @@ test("every authored document must remain below 600 lines", () => {
     validateAgentTeamDocumentLineBudgets(documents),
     ["TOO-LONG.md: 600 lines exceeds the <600 line budget"],
   );
+});
+
+test("runtime contracts owned by Agentic OS are pointed at, not copied", () => {
+  for (const name of RUNTIME_OWNER_DOCUMENTS) {
+    const pointer = authoredDocuments.get(name);
+    assert.match(pointer, /\nowner: "agentic-os"\n/);
+    assert.match(pointer, /\nstatus: "source-reference"\n/);
+    assert.ok(pointer.includes(`agentic-os/agent-docs/${name}`));
+    assert.ok(pointer.split("\n").length < 40, `${name} must stay a pointer`);
+    assert.notEqual(repositoryDocuments.get(name), pointer);
+  }
 });

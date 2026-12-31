@@ -48,7 +48,8 @@ test("CI partitions preserve every broad validation group", () => {
 
 
 test("depth-two PR and single-commit push checkouts contain their exact changed-tree boundaries", (t) => {
-  assert.equal(workflow.match(/fetch-depth: \$\{\{ github.event_name == 'pull_request' && 2 \|\| 0 \}\}/gu)?.length, 3);
+  const bounded = "fetch-depth: ${{ (github.event_name == 'pull_request' || github.event_name == 'push' && !github.event.commits[1]) && 2 || 0 }}";
+  assert.equal(workflow.split(bounded).length - 1, 3);
   const collaboration = workflow.split("  collaboration-integration:\n", 2)[1]?.split("  budgets:\n", 1)[0];
   assert.match(collaboration, /^\s+fetch-depth: 2$/mu);
   const docs = workflow.split("  docs-contract:\n", 2)[1].split("  collaboration-integration:\n", 1)[0];
